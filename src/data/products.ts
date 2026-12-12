@@ -289,6 +289,20 @@ export const products: Product[] = [
     materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
   },
   {
+    slug: 'hoa-hong-hop-qua',
+    name: 'Hoa hồng hộp quà',
+    price: 250000,
+    category: 'decor',
+    image: '/images/fl-001-1.jpg',
+    images: ['/images/fl-001-1.jpg', '/images/fl-001-2.jpg', '/images/fl-001-3.jpg', '/images/fl-001-4.jpg', '/images/fl-001-5.jpg'],
+    badge: 'New',
+    short: 'Hoa hồng đỏ · hộp quà mở nắp',
+    description:
+      'Bông hồng đỏ bằng nhựa trong dựng trên thân và lá xanh, cắm trong hộp quà đã mở nắp. Mặt hộp có trái tim đỏ và những bông hoa nhỏ, cả món đặt trên đế tròn đỏ trắng có núm vặn ở cạnh. Món quà nhỏ, lắp nhanh, hợp để trên bàn làm việc.',
+    details: ['Mã FL-H001', 'Hoa hồng bằng nhựa trong, thân và lá xanh', 'Hộp quà mở nắp, in trái tim và hoa nhỏ', 'Đế tròn đỏ trắng, có núm vặn ở cạnh'],
+    materials: 'Nhựa ABS và nhựa trong. Lau bụi bằng khăn mềm, không dùng dung môi vì sẽ làm mờ nhựa trong.',
+  },
+  {
     slug: 'thap-avengers',
     name: 'Tháp Avengers',
     price: 2000000,
