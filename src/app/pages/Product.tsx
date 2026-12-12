@@ -1,0 +1,197 @@
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowLeft, Check, Minus, Plus } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link, Navigate, useParams } from 'react-router'
+
+import { badgeLabel, bySlug, categoryLabel, products } from '../../data/products'
+import { ProductCard } from '../components/ProductCard'
+import { Button, Container, Stepper } from '../components/ui'
+import { money, useCart } from '../lib/cart'
+import { cx } from '../lib/cx'
+
+export function Product() {
+  const { slug } = useParams()
+  const product = slug ? bySlug(slug) : undefined
+  const cart = useCart()
+  const [quantity, setQuantity] = useState(1)
+  const [view, setView] = useState(0)
+  const [added, setAdded] = useState(false)
+  const [open, setOpen] = useState<number | null>(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    setQuantity(1)
+    setView(0)
+    window.scrollTo({ top: 0 })
+  }, [product])
+
+  if (!product) return <Navigate to="/shop" replace />
+
+  // Sản phẩm có nhiều ảnh thật thì dùng luôn làm gallery. Sản phẩm chỉ có một
+  // ảnh thì cắt thành ba khung (toàn cảnh và hai góc cận) để không bị trống.
+  const views = product.images?.length
+    ? product.images.map((src, i) => ({ label: `Ảnh ${i + 1}`, src, style: {} }))
+    : [
+        { label: 'Toàn cảnh', src: product.image, style: {} },
+        { label: 'Chi tiết', src: product.image, style: { transform: 'scale(1.8)', transformOrigin: '50% 35%' } },
+        { label: 'Góc cận', src: product.image, style: { transform: 'scale(2.4)', transformOrigin: '50% 70%' } },
+      ]
+  // Tự chạy slide ảnh: 3,5 giây đổi ảnh một lần. Dừng khi rê chuột vào ảnh
+  // hoặc khi khách chạm/đặt tay lên ảnh trên điện thoại.
+  useEffect(() => {
+    if (paused || views.length < 2) return
+    const id = window.setTimeout(() => setView((v) => (v + 1) % views.length), 3500)
+    return () => window.clearTimeout(id)
+  }, [paused, view, views.length])
+
+  const related = products.filter((p) => p.slug !== product.slug && (p.category === product.category || p.featured)).slice(0, 4)
+  const sections = [
+    { title: 'Chi tiết', body: product.details },
+    { title: 'Chất liệu & bảo quản', body: [product.materials] },
+    { title: 'Giao hàng & đổi trả', body: ['Giao trong 24 giờ tại nội thành, 2–4 ngày các tỉnh. Miễn phí cho đơn từ 1.500.000₫.', 'Đổi trả trong 30 ngày nếu sản phẩm lỗi hoặc còn nguyên hộp.'] },
+  ]
+
+  function add() {
+    cart.add(product!, undefined, quantity)
+    setAdded(true)
+    window.setTimeout(() => setAdded(false), 1600)
+  }
+
+  return (
+    <Container className="pt-6 sm:pt-10">
+      <Link to="/shop" className="inline-flex h-9 items-center gap-1.5 text-[14px] text-muted transition-colors hover:text-fg">
+        <ArrowLeft className="size-4" />
+        Cửa hàng
+      </Link>
+
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div
+          className="grid grid-cols-[64px_1fr] gap-3 sm:gap-4"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onTouchStart={() => setPaused(true)}
+          onTouchEnd={() => setPaused(false)}
+        >
+          <div className="flex flex-col gap-3">
+            {views.map((v, i) => (
+              <button
+                key={v.label}
+                type="button"
+                aria-label={v.label}
+                onClick={() => {
+                  setView(i)
+                  setPaused(false)
+                }}
+                className={cx('image-frame aspect-[3/4] rounded-[10px] border-2 transition-colors', view === i ? 'border-fg' : 'border-transparent')}
+              >
+                <img src={v.src} alt="" className="size-full object-cover" style={v.style} />
+              </button>
+            ))}
+          </div>
+          <div className="image-frame relative aspect-[3/4] rounded-image">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.img
+                key={view}
+                src={views[view].src}
+                alt={product.name}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="absolute inset-0 size-full object-cover"
+                style={views[view].style}
+              />
+            </AnimatePresence>
+            {views.length > 1 && (
+              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-fg/45 px-2.5 py-1.5 backdrop-blur-sm">
+                {views.map((v, i) => (
+                  <button
+                    key={v.label}
+                    type="button"
+                    aria-label={`Xem ${v.label}`}
+                    aria-current={view === i}
+                    onClick={() => {
+                      setView(i)
+                      setPaused(false)
+                    }}
+                    className={cx('size-1.5 rounded-full transition-colors', view === i ? 'bg-white' : 'bg-white/50 hover:bg-white/80')}
+                  />
+                ))}
+              </div>
+            )}
+            {product.badge && (
+              <span
+                className={cx(
+                  'absolute left-4 top-4 rounded-[8px] px-2.5 py-1 text-[12px] font-semibold',
+                  product.badge === 'Low stock' ? 'bg-accent text-white' : product.badge === 'New' ? 'bg-brand-yellow text-fg' : 'bg-bg/95 text-fg',
+                )}
+              >
+                {badgeLabel(product.badge)}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className="lg:pt-4">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">{categoryLabel(product.category)}</p>
+          <h1 className="font-display mt-2.5 text-[32px] leading-[1.06] sm:text-[42px]">{product.name}</h1>
+          <div className="mt-4 flex items-baseline gap-3">
+            <p className="text-[22px] font-semibold tabular-nums">{money(product.price)}</p>
+            {product.compareAt && <p className="text-[15px] text-faint line-through">{money(product.compareAt)}</p>}
+            {product.compareAt && <span className="rounded-[6px] bg-accent-soft px-2 py-0.5 text-[12px] font-semibold text-accent">Tiết kiệm {money(product.compareAt - product.price)}</span>}
+          </div>
+          <p className="mt-6 text-pretty text-[16px] leading-relaxed text-muted">{product.description}</p>
+
+          <div className="mt-8 grid grid-cols-[144px_1fr] gap-3">
+            <Stepper value={quantity} onChange={setQuantity} />
+            <Button size="md" onClick={add} className={cx('h-12 w-full', added && 'bg-accent hover:bg-accent')}>
+              {added ? (
+                <>
+                  <Check />
+                  Đã thêm vào giỏ
+                </>
+              ) : (
+                `Thêm vào giỏ · ${money(product.price * quantity)}`
+              )}
+            </Button>
+          </div>
+          <p className="mt-3 text-[13px] text-faint">Miễn phí giao hàng cho đơn từ 1.500.000₫. Đổi trả 30 ngày.</p>
+
+          <ul className="mt-10 divide-y divide-line border-y border-line">
+            {sections.map((s, i) => {
+              const isOpen = open === i
+              return (
+                <li key={s.title}>
+                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex h-14 w-full items-center justify-between text-left text-[15px] font-semibold">
+                    {s.title}
+                    {isOpen ? <Minus className="size-4 text-muted" /> : <Plus className="size-4 text-muted" />}
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
+                        <ul className="flex flex-col gap-1.5 pb-5 text-[14.5px] leading-relaxed text-muted">
+                          {s.body.map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
+
+      <section className="pt-24 sm:pt-32">
+        <h2 className="font-display text-[30px] sm:text-[36px]">Có thể bạn cũng thích</h2>
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+          {related.map((p, i) => (
+            <ProductCard key={p.slug} product={p} index={i} />
+          ))}
+        </div>
+      </section>
+    </Container>
+  )
+}
