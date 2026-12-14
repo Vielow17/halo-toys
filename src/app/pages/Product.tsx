@@ -18,6 +18,8 @@ export function Product() {
   const [added, setAdded] = useState(false)
   const [open, setOpen] = useState<number | null>(0)
   const [paused, setPaused] = useState(false)
+  // Vị trí con trỏ (tính theo %) trong khung ảnh chính, dùng cho kính lúp.
+  const [lens, setLens] = useState<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     setQuantity(1)
@@ -36,13 +38,13 @@ export function Product() {
         { label: 'Chi tiết', src: product.image, style: { transform: 'scale(1.8)', transformOrigin: '50% 35%' } },
         { label: 'Góc cận', src: product.image, style: { transform: 'scale(2.4)', transformOrigin: '50% 70%' } },
       ]
-  // Tự chạy slide ảnh: 3,5 giây đổi ảnh một lần. Dừng khi rê chuột vào ảnh
+  // Tự chạy slide ảnh: 2,3 giây đổi ảnh một lần. Dừng khi rê chuột vào ảnh
   // hoặc khi khách chạm/đặt tay lên ảnh trên điện thoại.
   useEffect(() => {
-    if (paused || views.length < 2) return
-    const id = window.setTimeout(() => setView((v) => (v + 1) % views.length), 3500)
+    if (paused || views.length < 2 || lens) return
+    const id = window.setTimeout(() => setView((v) => (v + 1) % views.length), 2300)
     return () => window.clearTimeout(id)
-  }, [paused, view, views.length])
+  }, [paused, view, views.length, lens])
 
   const related = products.filter((p) => p.slug !== product.slug && (p.category === product.category || p.featured)).slice(0, 4)
   const sections = [
@@ -88,7 +90,18 @@ export function Product() {
               </button>
             ))}
           </div>
-          <div className="image-frame relative aspect-[3/4] rounded-image">
+          <div
+            className="image-frame relative aspect-[3/4] cursor-zoom-in rounded-image"
+            onMouseMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect()
+              if (r.width === 0 || r.height === 0) return
+              setLens({
+                x: Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)),
+                y: Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100)),
+              })
+            }}
+            onMouseLeave={() => setLens(null)}
+          >
             <AnimatePresence mode="wait" initial={false}>
               <motion.img
                 key={view}
@@ -102,8 +115,23 @@ export function Product() {
                 style={views[view].style}
               />
             </AnimatePresence>
+            {/* Kính lúp: ô vuông đi theo con trỏ và phóng to đúng khu vực đang trỏ. */}
+            {lens && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute z-20 hidden size-[150px] overflow-hidden rounded-[14px] border-2 border-white/90 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] lg:block"
+                style={{
+                  left: `calc(${lens.x}% - 75px)`,
+                  top: `calc(${lens.y}% - 75px)`,
+                  backgroundImage: `url(${views[view].src})`,
+                  backgroundSize: '280%',
+                  backgroundPosition: `${lens.x}% ${lens.y}%`,
+                  backgroundRepeat: 'no-repeat',
+                }}
+              />
+            )}
             {views.length > 1 && (
-              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-fg/45 px-2.5 py-1.5 backdrop-blur-sm">
+              <div className="absolute bottom-3 z-30 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-fg/45 px-2.5 py-1.5 backdrop-blur-sm">
                 {views.map((v, i) => (
                   <button
                     key={v.label}
@@ -122,7 +150,7 @@ export function Product() {
             {product.badge && (
               <span
                 className={cx(
-                  'absolute left-4 top-4 rounded-[8px] px-2.5 py-1 text-[12px] font-semibold',
+                  'absolute left-4 top-4 z-30 rounded-[8px] px-2.5 py-1 text-[12px] font-semibold',
                   product.badge === 'Low stock' ? 'bg-accent text-white' : product.badge === 'New' ? 'bg-brand-yellow text-fg' : 'bg-bg/95 text-fg',
                 )}
               >
