@@ -12,9 +12,9 @@ export const categoryLabels: Record<Category, string> = {
 export const categoryLabel = (key: Category) => categoryLabels[key]
 
 export const categories: { key: Category; label: string; image: string; blurb: string }[] = [
-  { key: 'car', label: 'CAR', image: '/images/f1-001-1.jpg', blurb: 'LEGO xe, siêu xe, xe đua' },
-  { key: 'sport', label: 'SPORT', image: '/images/messi-001-1.jpg', blurb: 'Mô hình thể thao, bóng đá' },
-  { key: 'decor', label: 'DECOR', image: '/images/up-001-1.jpg', blurb: 'Mô hình trang trí, phim ảnh' },
+  { key: 'car', label: 'CAR', image: '/images/f1-001-main.jpg', blurb: 'LEGO xe, siêu xe, xe đua' },
+  { key: 'sport', label: 'SPORT', image: '/images/messi-001-main.jpg', blurb: 'Mô hình thể thao, bóng đá' },
+  { key: 'decor', label: 'DECOR', image: '/images/up-001-main.jpg', blurb: 'Mô hình trang trí, phim ảnh' },
 ]
 
 export interface Product {
@@ -39,8 +39,8 @@ export const products: Product[] = [
     name: 'Mô hình Messi 68102',
     price: 500000,
     category: 'sport',
-    image: '/images/messi-001-1.jpg',
-    images: ['/images/messi-001-1.jpg', '/images/messi-001-2.jpg', '/images/messi-001-3.jpg', '/images/messi-001-4.jpg', '/images/messi-001-5.jpg', '/images/messi-001-6.jpg'],
+    image: '/images/messi-001-main.jpg',
+    images: ['/images/messi-001-main.jpg', '/images/messi-001-1.jpg', '/images/messi-001-2.jpg', '/images/messi-001-3.jpg', '/images/messi-001-4.jpg', '/images/messi-001-5.jpg'],
     badge: 'Bestseller',
     short: '958 chi tiết · 12+',
     description:
@@ -54,8 +54,8 @@ export const products: Product[] = [
     name: 'Siêu xe F1 Velocity',
     price: 650000,
     category: 'car',
-    image: '/images/f1-001-1.jpg',
-    images: ['/images/f1-001-1.jpg', '/images/f1-001-2.jpg', '/images/f1-001-3.jpg', '/images/f1-001-4.jpg', '/images/f1-001-5.jpg', '/images/f1-001-6.jpg'],
+    image: '/images/f1-001-main.jpg',
+    images: ['/images/f1-001-main.jpg', '/images/f1-001-1.jpg', '/images/f1-001-2.jpg', '/images/f1-001-3.jpg', '/images/f1-001-4.jpg', '/images/f1-001-5.jpg'],
     badge: 'New',
     short: 'Dài 68 cm · 1:8',
     description:
@@ -69,8 +69,8 @@ export const products: Product[] = [
     name: 'Siêu xe Bugatti Chiron',
     price: 500000,
     category: 'car',
-    image: '/images/sc-001-1.jpg',
-    images: ['/images/sc-001-1.jpg', '/images/sc-001-2.jpg', '/images/sc-001-3.jpg', '/images/sc-001-4.jpg', '/images/sc-001-5.jpg'],
+    image: '/images/sc-001-main.jpg',
+    images: ['/images/sc-001-main.jpg', '/images/sc-001-1.jpg', '/images/sc-001-2.jpg', '/images/sc-001-3.jpg', '/images/sc-001-4.jpg'],
     badge: 'New',
     short: '1037 chi tiết · tỉ lệ 1:14',
     description:
@@ -84,8 +84,8 @@ export const products: Product[] = [
     name: 'Siêu xe Lamborghini Sián',
     price: 850000,
     category: 'car',
-    image: '/images/sc-002-1.jpg',
-    images: ['/images/sc-002-1.jpg', '/images/sc-002-2.jpg', '/images/sc-002-3.jpg', '/images/sc-002-4.jpg', '/images/sc-002-5.jpg', '/images/sc-002-6.jpg', '/images/sc-002-7.jpg'],
+    image: '/images/sc-002-main.jpg',
+    images: ['/images/sc-002-main.jpg', '/images/sc-002-1.jpg', '/images/sc-002-2.jpg', '/images/sc-002-3.jpg', '/images/sc-002-4.jpg', '/images/sc-002-5.jpg', '/images/sc-002-6.jpg'],
     badge: 'New',
     short: 'Bản lớn · cửa cắt kéo',
     description:
@@ -99,8 +99,8 @@ export const products: Product[] = [
     name: 'Siêu xe Hypercar đen',
     price: 550000,
     category: 'car',
-    image: '/images/sc-003-1.jpg',
-    images: ['/images/sc-003-1.jpg', '/images/sc-003-2.jpg'],
+    image: '/images/sc-003-main.jpg',
+    images: ['/images/sc-003-main.jpg', '/images/sc-003-1.jpg'],
     short: 'Đen nhám · cánh gió lớn',
     description:
       'Mẫu hypercar màu đen với cánh gió sau lớn, hốc gió và ống xả chi tiết. Tông tối, gọn, hợp đặt trên kệ cạnh các mẫu xe sáng màu.',
@@ -125,8 +125,8 @@ export const products: Product[] = [
     name: 'Siêu xe F1 xanh 1639 chi tiết',
     price: 650000,
     category: 'car',
-    image: '/images/f1-002-1.jpg',
-    images: ['/images/f1-002-1.jpg', '/images/f1-002-2.jpg', '/images/f1-002-3.jpg', '/images/f1-002-4.jpg', '/images/f1-002-5.jpg', '/images/f1-002-6.jpg'],
+    image: '/images/f1-002-main.jpg',
+    images: ['/images/f1-002-main.jpg', '/images/f1-002-1.jpg', '/images/f1-002-2.jpg', '/images/f1-002-3.jpg', '/images/f1-002-4.jpg', '/images/f1-002-5.jpg'],
     badge: 'New',
     short: '1639 chi tiết · dài 63 cm',
     description:
@@ -140,8 +140,8 @@ export const products: Product[] = [
     name: 'Siêu xe F1 đen vàng',
     price: 680000,
     category: 'car',
-    image: '/images/f1-003-1.jpg',
-    images: ['/images/f1-003-1.jpg', '/images/f1-003-2.jpg', '/images/f1-003-3.jpg', '/images/f1-003-4.jpg', '/images/f1-003-5.jpg', '/images/f1-003-6.jpg', '/images/f1-003-7.jpg', '/images/f1-003-8.jpg', '/images/f1-003-9.jpg'],
+    image: '/images/f1-003-main.jpg',
+    images: ['/images/f1-003-main.jpg', '/images/f1-003-1.jpg', '/images/f1-003-2.jpg', '/images/f1-003-3.jpg', '/images/f1-003-4.jpg', '/images/f1-003-5.jpg', '/images/f1-003-6.jpg', '/images/f1-003-7.jpg', '/images/f1-003-8.jpg'],
     short: 'Đen vàng · bản nổi bật',
     description:
       'Mẫu F1 phối đen và vàng, dáng thấp và dài đúng chất xe đua. Cánh gió, ống xả và hệ thống treo lắp chi tiết, hợp làm món trưng bày cho người mê tốc độ.',
@@ -153,8 +153,8 @@ export const products: Product[] = [
     name: 'Mô hình CR7',
     price: 500000,
     category: 'sport',
-    image: '/images/cr7-s001-1.jpg',
-    images: ['/images/cr7-s001-1.jpg', '/images/cr7-s001-2.jpg'],
+    image: '/images/cr7-s001-main.jpg',
+    images: ['/images/cr7-s001-main.jpg', '/images/cr7-s001-1.jpg'],
     short: '854 chi tiết · 12+',
     description:
       'Mô hình cầu thủ Cristiano Ronaldo trong tư thế ăn mừng, đi kèm hộp và bệ trưng bày. Món quà cho người hâm mộ CR7.',
@@ -252,8 +252,8 @@ export const products: Product[] = [
     name: 'Mô hình Messi số 10',
     price: 450000,
     category: 'sport',
-    image: '/images/messi-s002-1.jpg',
-    images: ['/images/messi-s002-1.jpg', '/images/messi-s002-2.jpg'],
+    image: '/images/messi-s002-main.jpg',
+    images: ['/images/messi-s002-main.jpg', '/images/messi-s002-1.jpg'],
     short: '500 chi tiết · 10+',
     description:
       'Bộ mô hình nhỏ với số 10 dựng đứng, sân cỏ và các chi tiết màu sắc xung quanh. Lắp nhanh, hợp để trên bàn học.',
@@ -265,8 +265,8 @@ export const products: Product[] = [
     name: 'Nhà bay — Flying House',
     price: 600000,
     category: 'decor',
-    image: '/images/up-001-1.jpg',
-    images: ['/images/up-001-1.jpg', '/images/up-001-2.jpg', '/images/up-001-3.jpg', '/images/up-001-4.jpg', '/images/up-001-5.jpg', '/images/up-001-6.jpg'],
+    image: '/images/up-001-main.jpg',
+    images: ['/images/up-001-main.jpg', '/images/up-001-1.jpg', '/images/up-001-2.jpg', '/images/up-001-3.jpg', '/images/up-001-4.jpg', '/images/up-001-5.jpg'],
     badge: 'New',
     short: '2048 chi tiết · 8+',
     description:
@@ -280,8 +280,8 @@ export const products: Product[] = [
     name: 'Nhà bay cỡ nhỏ',
     price: 450000,
     category: 'decor',
-    image: '/images/up-002-1.jpg',
-    images: ['/images/up-002-1.jpg', '/images/up-002-2.jpg', '/images/up-002-3.jpg', '/images/up-002-4.jpg', '/images/up-002-5.jpg', '/images/up-002-6.jpg'],
+    image: '/images/up-002-main.jpg',
+    images: ['/images/up-002-main.jpg', '/images/up-002-1.jpg', '/images/up-002-2.jpg', '/images/up-002-3.jpg', '/images/up-002-4.jpg', '/images/up-002-5.jpg'],
     short: 'Cao 27 cm · 2 nhân vật',
     description:
       'Bản nhỏ của ngôi nhà bay: mái xanh, tường vàng xanh, chùm bóng bay trên nóc và cụm sân vườn có chú sóc. Ít chi tiết hơn bản lớn nên lắp trong một buổi tối.',
@@ -293,8 +293,8 @@ export const products: Product[] = [
     name: 'Hoa hồng hộp quà',
     price: 250000,
     category: 'decor',
-    image: '/images/fl-001-1.jpg',
-    images: ['/images/fl-001-1.jpg', '/images/fl-001-2.jpg', '/images/fl-001-3.jpg', '/images/fl-001-4.jpg', '/images/fl-001-5.jpg'],
+    image: '/images/fl-001-main.jpg',
+    images: ['/images/fl-001-main.jpg', '/images/fl-001-1.jpg', '/images/fl-001-2.jpg', '/images/fl-001-3.jpg', '/images/fl-001-4.jpg'],
     badge: 'New',
     short: 'Hoa hồng đỏ · hộp quà mở nắp',
     description:
@@ -307,8 +307,8 @@ export const products: Product[] = [
     name: 'Tháp Avengers',
     price: 2000000,
     category: 'decor',
-    image: '/images/mv-001-1.jpg',
-    images: ['/images/mv-001-1.jpg', '/images/mv-001-2.jpg', '/images/mv-001-3.jpg', '/images/mv-001-4.jpg', '/images/mv-001-5.jpg'],
+    image: '/images/mv-001-main.jpg',
+    images: ['/images/mv-001-main.jpg', '/images/mv-001-1.jpg', '/images/mv-001-2.jpg', '/images/mv-001-3.jpg', '/images/mv-001-4.jpg'],
     badge: 'New',
     short: '5201 chi tiết · cao 90 cm',
     description:
@@ -322,8 +322,8 @@ export const products: Product[] = [
     name: 'Bộ xương khủng long T-Rex',
     price: 1100000,
     category: 'decor',
-    image: '/images/jt-001-1.jpg',
-    images: ['/images/jt-001-1.jpg', '/images/jt-001-2.jpg', '/images/jt-001-3.jpg', '/images/jt-001-4.jpg'],
+    image: '/images/jt-001-main.jpg',
+    images: ['/images/jt-001-main.jpg', '/images/jt-001-1.jpg', '/images/jt-001-2.jpg', '/images/jt-001-3.jpg'],
     badge: 'New',
     short: '3120 chi tiết · 18+',
     description:
