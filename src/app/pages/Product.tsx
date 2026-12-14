@@ -115,20 +115,33 @@ export function Product() {
                 style={views[view].style}
               />
             </AnimatePresence>
-            {/* Kính lúp: ô vuông đi theo con trỏ và phóng to đúng khu vực đang trỏ. */}
+            {/* Kính lúp: ô vuông 150 px đi theo con trỏ, phóng to 420% đúng khu vực
+                đang trỏ. Viền trong suốt, thêm ánh sáng và bốn góc kính. */}
             {lens && (
               <div
                 aria-hidden
-                className="pointer-events-none absolute z-20 hidden size-[150px] overflow-hidden rounded-[14px] border-2 border-white/90 bg-white shadow-[0_10px_30px_rgba(0,0,0,0.35)] lg:block"
-                style={{
-                  left: `calc(${lens.x}% - 75px)`,
-                  top: `calc(${lens.y}% - 75px)`,
-                  backgroundImage: `url(${views[view].src})`,
-                  backgroundSize: '280%',
-                  backgroundPosition: `${lens.x}% ${lens.y}%`,
-                  backgroundRepeat: 'no-repeat',
-                }}
-              />
+                className="pointer-events-none absolute z-20 hidden size-[150px] lg:block"
+                style={{ left: `calc(${lens.x}% - 75px)`, top: `calc(${lens.y}% - 75px)` }}
+              >
+                <div
+                  className="absolute inset-0 overflow-hidden rounded-[16px] border border-white/20 shadow-[0_12px_34px_rgba(0,0,0,0.35),0_0_0_1px_rgba(0,0,0,0.06)]"
+                  style={{
+                    backgroundImage: `url(${views[view].src})`,
+                    backgroundSize: '420%',
+                    backgroundPosition: `${lens.x}% ${lens.y}%`,
+                    backgroundRepeat: 'no-repeat',
+                  }}
+                >
+                  {/* Ánh sáng chéo và quầng sáng trong của thấu kính. */}
+                  <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.45)_0%,rgba(255,255,255,0.10)_26%,transparent_52%)]" />
+                  <div className="absolute inset-0 shadow-[inset_0_0_22px_rgba(255,255,255,0.40),inset_0_-12px_22px_rgba(0,0,0,0.16)]" />
+                </div>
+                {/* Bốn góc kính: nét sáng ngắn ở mỗi góc. */}
+                <span className="absolute -left-0.5 -top-0.5 size-4 rounded-tl-[14px] border-l-2 border-t-2 border-white/80" />
+                <span className="absolute -right-0.5 -top-0.5 size-4 rounded-tr-[14px] border-r-2 border-t-2 border-white/80" />
+                <span className="absolute -bottom-0.5 -left-0.5 size-4 rounded-bl-[14px] border-b-2 border-l-2 border-white/80" />
+                <span className="absolute -bottom-0.5 -right-0.5 size-4 rounded-br-[14px] border-b-2 border-r-2 border-white/80" />
+              </div>
             )}
             {views.length > 1 && (
               <div className="absolute bottom-3 z-30 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-fg/45 px-2.5 py-1.5 backdrop-blur-sm">
