@@ -109,6 +109,19 @@ const rawProducts: Product[] = [
     materials: 'Nhựa ABS. Lau bụi bằng khăn mềm, tránh dung môi.',
   },
   {
+    slug: 'sieu-xe-jaguar-e-type',
+    name: 'Siêu xe Jaguar E-Type',
+    price: 500000,
+    category: 'car',
+    image: '/images/ca-001-1.jpg',
+    images: ['/images/ca-001-1.jpg', '/images/ca-001-2.jpg', '/images/ca-001-3.jpg', '/images/ca-001-4.jpg', '/images/ca-001-5.jpg', '/images/ca-001-6.jpg'],
+    badge: 'New',
+    short: 'Xanh British Racing Green · mui trần',
+    description:
+      'Mô hình Jaguar E-Type mui trần màu xanh British Racing Green, dáng xe cổ nước Anh với mũi xe dài, đèn tròn và bánh nan hoa. Cửa và nắp ca-pô mở được để xem khoang máy và nội thất.',
+    details: ['Mã CA-001', 'Màu xanh British Racing Green', 'Mui trần, cửa và nắp ca-pô mở được', 'Bánh nan hoa chi tiết'],
+    materials: 'Nhựa ABS. Lau bụi bằng khăn mềm, tránh dung môi.' },
+  {
     slug: 'xe-dua-mini-msc-001',
     name: 'Xe đua mini MSC-001',
     price: 250000,
@@ -123,15 +136,15 @@ const rawProducts: Product[] = [
   },
   {
     slug: 'sieu-xe-f1-xanh',
-    name: 'Siêu xe F1 xanh 1639 chi tiết',
+    name: 'Siêu xe F1 Red Bull V002',
     price: 650000,
     category: 'car',
     image: '/images/f1-002-main.jpg',
     images: ['/images/f1-002-main.jpg', '/images/f1-002-1.jpg', '/images/f1-002-2.jpg', '/images/f1-002-3.jpg', '/images/f1-002-4.jpg', '/images/f1-002-5.jpg'],
     badge: 'New',
-    short: '1639 chi tiết · dài 63 cm',
+    short: '1639 chi tiết · xanh navy – vàng',
     description:
-      'Mẫu F1 xanh đỏ dài 63 cm, gồm 1639 chi tiết. Cánh gió trước, hệ thống treo, khoang lái và cụm động cơ đều lắp riêng nên ráp xong nhìn rất “thật”.',
+      'Mẫu F1 phối xanh navy và vàng theo màu Red Bull, dài 63 cm, gồm 1639 chi tiết. Cánh gió trước, hệ thống treo, khoang lái và cụm động cơ đều lắp riêng nên ráp xong nhìn rất “thật”.',
     details: ['Mã F1-V0002 · 1639 chi tiết', 'Dài 63 cm · rộng 24 cm · cao 14 cm', 'Cánh gió trước/sau và hệ thống treo chi tiết', 'Kèm sách hướng dẫn lắp ghép'],
     materials: 'Nhựa ABS. Lau bụi bằng khăn mềm, tránh dung môi.',
     featured: true,
@@ -299,8 +312,22 @@ const rawProducts: Product[] = [
     badge: 'New',
     short: 'Hoa hồng đỏ · hộp quà mở nắp',
     description:
-      'Bông hồng đỏ bằng nhựa trong dựng trên thân và lá xanh, cắm trong hộp quà đã mở nắp. Mặt hộp có trái tim đỏ và những bông hoa nhỏ, cả món đặt trên đế tròn đỏ trắng có núm vặn ở cạnh. Món quà nhỏ, lắp nhanh, hợp để trên bàn làm việc.',
-    details: ['Mã FL-H001', 'Hoa hồng bằng nhựa trong, thân và lá xanh', 'Hộp quà mở nắp, in trái tim và hoa nhỏ', 'Đế tròn đỏ trắng, có núm vặn ở cạnh'],
+      'Bông hồng đỏ bằng nhựa trong dựng trên thân và lá xanh, cắm trong hộp quà đã mở nắp. Mặt hộp có trái tim đỏ và những bông hoa nhỏ, cả món đặt trên đế tròn đỏ trắng. Đế có hộp nhạc: lên dây ở núm bên cạnh rồi thì hộp phát nhạc. Món quà nhỏ, lắp nhanh, hợp để trên bàn làm việc.',
+    details: ['Mã FL-H001', 'Hoa hồng bằng nhựa trong, thân và lá xanh', 'Hộp quà mở nắp, in trái tim và hoa nhỏ', 'Đế tròn đỏ trắng có hộp nhạc, lên dây ở núm bên cạnh'],
+    materials: 'Nhựa ABS và nhựa trong. Lau bụi bằng khăn mềm, không dùng dung môi vì sẽ làm mờ nhựa trong.',
+  },
+  {
+    slug: 'cay-thong-noel-hop-nhac',
+    name: 'Cây thông Noel hộp nhạc',
+    price: 540000,
+    category: 'decor',
+    image: '/images/cm-001-main.jpg',
+    images: ['/images/cm-001-main.jpg', '/images/cm-001-1.jpg', '/images/cm-001-2.jpg', '/images/cm-001-3.jpg', '/images/cm-001-4.jpg', '/images/cm-001-5.jpg'],
+    badge: 'New',
+    short: 'Có hộp nhạc · cao 42 cm',
+    description:
+      'Cây thông Noel lắp bằng chi tiết nhựa trong màu xanh, có ngôi sao vàng trên ngọn, chuông, gậy kẹo, ông già Noel và các hộp quà. Đế hình ngôi nhà tuyết có sân, hàng rào và cây nhỏ. Món này có hộp nhạc, lên dây rồi thì cây xoay và phát nhạc.',
+    details: ['Mã CM-001 · 27,5 × 27,5 × 42 cm', 'Có hộp nhạc, cây xoay khi lên dây', 'Kèm ông già Noel, chuông, quà và hàng rào', 'Đế hình ngôi nhà tuyết'],
     materials: 'Nhựa ABS và nhựa trong. Lau bụi bằng khăn mềm, không dùng dung môi vì sẽ làm mờ nhựa trong.',
   },
   {
