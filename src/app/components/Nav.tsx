@@ -3,6 +3,7 @@ import { Menu, ShoppingBag, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 
+import { asset } from '../../lib/asset'
 import { useCart } from '../lib/cart'
 import { cx } from '../lib/cx'
 
@@ -17,7 +18,7 @@ const links = [
 export function Logo({ className }: { className?: string }) {
   return (
     <Link to="/" aria-label="HaLo Toys — về trang chủ" className={cx('inline-flex shrink-0 items-center', className)}>
-      <img src="/logo.webp" alt="HaLo Toys" className="h-11 w-auto sm:h-12" width={132} height={88} />
+      <img src={asset('/logo.webp')} alt="HaLo Toys" className="h-11 w-auto sm:h-12" width={132} height={88} />
     </Link>
   )
 }

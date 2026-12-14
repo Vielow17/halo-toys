@@ -1,3 +1,4 @@
+import { asset } from '../../lib/asset'
 import { ButtonLink, Container, Reveal } from '../components/ui'
 
 export function About() {
@@ -8,7 +9,7 @@ export function About() {
         <h1 className="font-display mt-3 text-balance text-[38px] leading-[1.02] sm:text-[56px]">Cửa hàng đồ chơi lắp ghép cho những người thích tự tay xây</h1>
       </div>
       <Reveal className="image-frame mt-12 aspect-[16/9] rounded-[24px]">
-        <img src="/images/hero.jpg" alt="Các mô hình lắp ghép trên nền trắng" className="size-full object-cover" />
+        <img src={asset('/images/hero.jpg')} alt="Các mô hình lắp ghép trên nền trắng" className="size-full object-cover" />
       </Reveal>
       <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_2fr]">
         <Reveal>

@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, Headphones, RefreshCcw, Truck } from 'lucide-re
 import { Link } from 'react-router'
 
 import { categories, featured, newArrivals } from '../../data/products'
+import { asset } from '../../lib/asset'
 import { ProductCard } from '../components/ProductCard'
 import { ButtonLink, Container, Reveal, SectionTitle } from '../components/ui'
 
@@ -57,14 +58,14 @@ export function Home() {
 
             <motion.div initial={{ opacity: 0, scale: 0.98, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.2, ease }} className="relative">
               <div className="image-frame relative aspect-[4/3] rounded-[26px]">
-                <img src="/images/hero.jpg" alt="Các mô hình lắp ghép nhiều màu trên nền trắng" className="size-full object-cover" fetchPriority="high" />
+                <img src={asset('/images/hero.jpg')} alt="Các mô hình lắp ghép nhiều màu trên nền trắng" className="size-full object-cover" fetchPriority="high" />
               </div>
               <Link
                 to="/product/sieu-xe-f1-velocity"
                 className="absolute bottom-4 left-4 flex items-center gap-3 rounded-[14px] border border-line/70 bg-surface/95 py-2 pl-2 pr-4 text-[13px] shadow-soft backdrop-blur transition-colors hover:bg-surface"
               >
                 <span className="image-frame size-11 rounded-[10px]">
-                  <img src="/images/f1-001-1.jpg" alt="" className="size-full object-cover" />
+                  <img src={asset('/images/f1-001-1.jpg')} alt="" className="size-full object-cover" />
                 </span>
                 <span>
                   <span className="block font-semibold">Siêu xe F1 Velocity</span>
@@ -170,7 +171,7 @@ export function Home() {
             </Reveal>
             <Reveal delay={0.1} className="order-1 lg:order-2">
               <div className="rounded-[20px] bg-bg p-8 shadow-soft sm:p-10">
-                <img src="/logo.webp" alt="Logo HaLo Toys" className="mx-auto w-full max-w-[380px]" width={380} height={253} />
+                <img src={asset('/logo.webp')} alt="Logo HaLo Toys" className="mx-auto w-full max-w-[380px]" width={380} height={253} />
                 <div className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6 text-center">
                   {[
                     ['2016', 'năm thành lập'],

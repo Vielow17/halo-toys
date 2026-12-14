@@ -1,5 +1,6 @@
 // Danh mục sản phẩm của HaLo Toys. Ảnh nằm trong public/images.
 // Giá tính bằng đồng (VND), số nguyên. Giá bán lấy theo cột GIÁ CK trong file báo giá.
+import { asset } from '../lib/asset'
 
 export type Category = 'car' | 'sport' | 'decor'
 
@@ -11,7 +12,7 @@ export const categoryLabels: Record<Category, string> = {
 
 export const categoryLabel = (key: Category) => categoryLabels[key]
 
-export const categories: { key: Category; label: string; image: string; blurb: string }[] = [
+const rawCategories: { key: Category; label: string; image: string; blurb: string }[] = [
   { key: 'car', label: 'CAR', image: '/images/f1-001-main.jpg', blurb: 'LEGO xe, siêu xe, xe đua' },
   { key: 'sport', label: 'SPORT', image: '/images/messi-001-main.jpg', blurb: 'Mô hình thể thao, bóng đá' },
   { key: 'decor', label: 'DECOR', image: '/images/up-001-main.jpg', blurb: 'Mô hình trang trí, phim ảnh' },
@@ -33,7 +34,7 @@ export interface Product {
   featured?: boolean
 }
 
-export const products: Product[] = [
+const rawProducts: Product[] = [
   {
     slug: 'mo-hinh-messi-68102',
     name: 'Mô hình Messi 68102',
@@ -333,6 +334,14 @@ export const products: Product[] = [
     featured: true,
   },
 ]
+
+export const products: Product[] = rawProducts.map((p) => ({
+  ...p,
+  image: asset(p.image),
+  images: p.images?.map(asset),
+}))
+
+export const categories = rawCategories.map((c) => ({ ...c, image: asset(c.image) }))
 
 export const bySlug = (slug: string) => products.find((p) => p.slug === slug)
 export const featured = products.filter((p) => p.featured)
