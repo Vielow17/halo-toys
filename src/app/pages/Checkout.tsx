@@ -1,10 +1,14 @@
+import { AnimatePresence, motion } from 'motion/react'
 import { Check } from 'lucide-react'
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 
 import { FREE_SHIPPING_AT } from '../../data/products'
+import { Bill } from '../components/Bill'
 import { Button, ButtonLink, Container, inputClass } from '../components/ui'
+import type { BillOrder } from '../lib/bill'
 import { money, useCart } from '../lib/cart'
+import { sendOrderEmail } from '../lib/orderEmail'
 
 function Field({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
   return (
@@ -18,16 +22,20 @@ function Field({ label, children, className }: { label: string; children: React.
 export function Checkout() {
   const cart = useCart()
   const navigate = useNavigate()
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
   const [note, setNote] = useState('')
-  const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle')
+  const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [error, setError] = useState('')
   // Đặt cờ này trước khi xoá giỏ: trang vẫn còn hiển thị trong lúc chuyển
   // trang, nên nếu không có cờ nó sẽ tự đẩy khách về /shop thay vì sang
   // trang xác nhận đơn hàng.
   const placed = useRef(false)
+  const timer = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   if (cart.items.length === 0 && !placed.current) return <Navigate to="/shop" replace />
 
@@ -38,33 +46,37 @@ export function Checkout() {
     e.preventDefault()
     setState('sending')
     setError('')
-    const items = cart.items.map((i) => ({ id: i.slug, option: i.option, quantity: i.quantity }))
+    const reference = `HL-${Date.now().toString(36).toUpperCase().slice(-6)}`
+    const order: BillOrder = {
+      reference,
+      createdAt: new Date().toISOString(),
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      address: address.trim(),
+      note: note.trim(),
+      items: cart.items.map((i) => ({
+        name: i.product.name,
+        option: i.option,
+        quantity: i.quantity,
+        price: i.product.price,
+        lineTotal: i.product.price * i.quantity,
+      })),
+      subtotal: cart.subtotal,
+      shipping,
+      total,
+    }
     try {
-      let reference: string | undefined
-      try {
-        const response = await fetch('/api/orders', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email, phone, address, note, items }),
-        })
-        if (response.ok) {
-          reference = ((await response.json()) as { reference?: string }).reference
-        } else if (response.headers.get('content-type')?.includes('application/json')) {
-          const body = (await response.json()) as { error?: string }
-          throw new Error(body.error ?? 'Có lỗi xảy ra.')
-        }
-      } catch (err) {
-        if (err instanceof Error && err.message && !/failed to fetch|network|load failed/i.test(err.message)) throw err
-      }
-      // Bản tĩnh trên GitHub Pages không có máy chủ: tự tạo mã đơn tại máy.
-      if (!reference) reference = `HL-${Date.now().toString(36).toUpperCase().slice(-6)}`
-      const summary = { reference, email, phone, address, note, items: cart.items, total }
-      placed.current = true
-      cart.clear()
-      navigate(`/order/${reference}`, { state: summary })
-    } catch (err) {
+      await sendOrderEmail(order)
+      setState('success')
+      timer.current = window.setTimeout(() => {
+        placed.current = true
+        cart.clear()
+        navigate(`/order/${reference}`, { state: order })
+      }, 2200)
+    } catch {
       setState('error')
-      setError(err instanceof Error ? err.message : 'Có lỗi xảy ra.')
+      setError('Chưa gửi được đơn hàng. Vui lòng kiểm tra kết nối và bấm Thanh toán lại.')
     }
   }
 
@@ -76,6 +88,9 @@ export function Checkout() {
           <section>
             <h2 className="text-[16px] font-semibold">Thông tin đặt hàng</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Field label="Họ và tên" className="block sm:col-span-2">
+                <input type="text" required className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Nguyễn Văn A" />
+              </Field>
               <Field label="Email" className="block">
                 <input type="email" required className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="ban@email.com" />
               </Field>
@@ -92,7 +107,7 @@ export function Checkout() {
           </section>
           {state === 'error' && <p className="text-[14px] text-accent">{error}</p>}
           <div>
-            <Button type="submit" size="lg" loading={state === 'sending'} className="w-full sm:w-auto">
+            <Button type="submit" size="lg" loading={state === 'sending' || state === 'success'} className="w-full sm:w-auto">
               Thanh toán
             </Button>
             <p className="mt-3 text-[13px] text-muted">Shop sẽ liên hệ bạn để xác nhận đơn hàng sau ít phút.</p>
@@ -134,34 +149,87 @@ export function Checkout() {
           </div>
         </aside>
       </div>
+
+      <AnimatePresence>
+        {state === 'success' && (
+          <motion.div
+            className="fixed inset-0 z-[100] grid place-items-center bg-bg/92 px-6 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            role="status"
+            aria-live="polite"
+          >
+            <div className="text-center">
+              <motion.span
+                className="relative mx-auto grid size-20 place-items-center"
+                initial={{ scale: 0.4, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: 'spring', stiffness: 340, damping: 15 }}
+              >
+                <motion.span
+                  className="round absolute inset-0 rounded-full bg-accent/20"
+                  initial={{ scale: 0.6, opacity: 0.7 }}
+                  animate={{ scale: 1.7, opacity: 0 }}
+                  transition={{ duration: 1.1, delay: 0.25, ease: 'easeOut' }}
+                />
+                <span className="round relative grid size-20 place-items-center rounded-full bg-fg text-bg">
+                  <svg viewBox="0 0 24 24" className="size-9" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
+                    <motion.path d="M5 12.5l4.4 4.4L19 7.4" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.16, duration: 0.36, ease: 'easeOut' }} />
+                  </svg>
+                </span>
+              </motion.span>
+              <motion.p
+                className="font-display mt-6 text-[28px] sm:text-[34px]"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.22, duration: 0.35 }}
+              >
+                Gửi yêu cầu thành công
+              </motion.p>
+              <motion.p
+                className="mt-2 text-[14px] text-muted"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.38, duration: 0.3 }}
+              >
+                Đang mở hoá đơn đơn hàng của bạn…
+              </motion.p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </Container>
   )
 }
 
 export function OrderConfirmed() {
-  const { state } = useLocation() as {
-    state?: { reference: string; email: string; phone?: string; address?: string; note?: string; total: number }
-  }
+  const { state, pathname } = useLocation() as { state?: BillOrder; pathname: string }
+  const order = state && Array.isArray(state.items) ? state : undefined
+  const reference = order?.reference ?? pathname.split('/').filter(Boolean).pop()
   return (
-    <Container className="pt-16 sm:pt-24">
+    <Container className="pt-10 sm:pt-16">
       <div className="mx-auto max-w-md text-center">
-        <span className="round mx-auto grid size-14 place-items-center rounded-full bg-fg text-bg">
-          <Check className="size-6" />
+        <span className="round mx-auto grid size-12 place-items-center rounded-full bg-fg text-bg">
+          <Check className="size-5" />
         </span>
-        <h1 className="font-display mt-6 text-[34px] leading-[1.06] sm:text-[42px]">Đã nhận đơn hàng</h1>
-        <p className="mt-4 text-[16px] leading-relaxed text-muted">
-          {state ? (
-            <>
-              Mã đơn <span className="font-semibold text-fg">{state.reference}</span>. Shop sẽ liên hệ bạn để xác nhận đơn hàng sau ít phút.
-            </>
-          ) : (
-            'Shop sẽ liên hệ bạn để xác nhận đơn hàng sau ít phút.'
-          )}
+        <h1 className="font-display mt-5 text-[32px] leading-[1.06] sm:text-[40px]">Gửi yêu cầu thành công</h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted">
+          Shop đã nhận hoá đơn đơn hàng{reference ? <> <span className="font-semibold text-fg">{reference}</span></> : null} và sẽ liên hệ bạn để xác nhận sau ít phút.
         </p>
-        <ButtonLink to="/shop" variant="secondary" className="mt-8">
+      </div>
+
+      {order && (
+        <div className="mt-10">
+          <Bill order={order} />
+        </div>
+      )}
+
+      <div className="mt-10 text-center">
+        <ButtonLink to="/shop" variant="secondary">
           Tiếp tục mua sắm
         </ButtonLink>
-        <p className="mt-10 text-[13px] text-faint">
+        <p className="mt-8 text-[13px] text-faint">
           Cần hỗ trợ? <Link to="/about" className="underline underline-offset-4">Liên hệ HaLo Toys</Link>
         </p>
       </div>
