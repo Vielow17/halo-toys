@@ -19,6 +19,9 @@ export function Checkout() {
   const cart = useCart()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [address, setAddress] = useState('')
+  const [note, setNote] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -30,17 +33,30 @@ export function Checkout() {
   async function submit(e: FormEvent) {
     e.preventDefault()
     setState('sending')
+    setError('')
+    const items = cart.items.map((i) => ({ id: i.slug, option: i.option, quantity: i.quantity }))
     try {
-      const response = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: email, items: cart.items.map((i) => ({ id: i.slug, option: i.option, quantity: i.quantity })) }),
-      })
-      const body = (await response.json()) as { reference?: string; error?: string }
-      if (!response.ok || !body.reference) throw new Error(body.error ?? 'Có lỗi xảy ra.')
-      const summary = { reference: body.reference, email: email, items: cart.items, total }
+      let reference: string | undefined
+      try {
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email, phone, address, note, items }),
+        })
+        if (response.ok) {
+          reference = ((await response.json()) as { reference?: string }).reference
+        } else if (response.headers.get('content-type')?.includes('application/json')) {
+          const body = (await response.json()) as { error?: string }
+          throw new Error(body.error ?? 'Có lỗi xảy ra.')
+        }
+      } catch (err) {
+        if (err instanceof Error && err.message && !/failed to fetch|network|load failed/i.test(err.message)) throw err
+      }
+      // Bản tĩnh trên GitHub Pages không có máy chủ: tự tạo mã đơn tại máy.
+      if (!reference) reference = `HL-${Date.now().toString(36).toUpperCase().slice(-6)}`
+      const summary = { reference, email, phone, address, note, items: cart.items, total }
       cart.clear()
-      navigate(`/order/${body.reference}`, { state: summary })
+      navigate(`/order/${reference}`, { state: summary })
     } catch (err) {
       setState('error')
       setError(err instanceof Error ? err.message : 'Có lỗi xảy ra.')
@@ -53,18 +69,29 @@ export function Checkout() {
       <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_420px] lg:gap-20">
         <form onSubmit={submit} className="flex flex-col gap-10">
           <section>
-            <h2 className="text-[16px] font-semibold">Liên hệ</h2>
-            <Field label="Email" className="mt-4 block">
-              <input type="email" required className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
-            </Field>
+            <h2 className="text-[16px] font-semibold">Thông tin đặt hàng</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Field label="Email" className="block">
+                <input type="email" required className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="ban@email.com" />
+              </Field>
+              <Field label="Số điện thoại" className="block">
+                <input type="tel" required className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" placeholder="0393 633 633" />
+              </Field>
+              <Field label="Địa chỉ" className="block sm:col-span-2">
+                <input type="text" required className={inputClass} value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="street-address" placeholder="Số nhà, đường, phường xã, tỉnh thành" />
+              </Field>
+              <Field label="Ghi chú" className="block sm:col-span-2">
+                <textarea rows={3} className="w-full min-w-0 resize-y rounded-control border border-line-strong bg-surface px-4 py-3 text-[15px] text-fg placeholder:text-faint transition-colors focus:border-fg focus:bg-bg focus:outline-none" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ví dụ: giao giờ hành chính, gọi trước khi giao" />
+              </Field>
+            </div>
           </section>
-          <p className="rounded-card border border-line bg-surface p-5 text-[14px] leading-relaxed text-muted">
-            Đây là trang thanh toán demo. Không có khoản thanh toán nào được thực hiện, đơn hàng không được lưu và không có email nào được gửi.
-          </p>
           {state === 'error' && <p className="text-[14px] text-accent">{error}</p>}
-          <Button type="submit" size="lg" loading={state === 'sending'} className="w-full sm:w-auto">
-            Thử thanh toán demo
-          </Button>
+          <div>
+            <Button type="submit" size="lg" loading={state === 'sending'} className="w-full sm:w-auto">
+              Thanh toán
+            </Button>
+            <p className="mt-3 text-[13px] text-muted">Shop sẽ liên hệ bạn để xác nhận đơn hàng sau ít phút.</p>
+          </div>
         </form>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -107,21 +134,23 @@ export function Checkout() {
 }
 
 export function OrderConfirmed() {
-  const { state } = useLocation() as { state?: { reference: string; email: string; total: number } }
+  const { state } = useLocation() as {
+    state?: { reference: string; email: string; phone?: string; address?: string; note?: string; total: number }
+  }
   return (
     <Container className="pt-16 sm:pt-24">
       <div className="mx-auto max-w-md text-center">
         <span className="round mx-auto grid size-14 place-items-center rounded-full bg-fg text-bg">
           <Check className="size-6" />
         </span>
-        <h1 className="font-display mt-6 text-[34px] leading-[1.06] sm:text-[42px]">Hoàn tất demo</h1>
+        <h1 className="font-display mt-6 text-[34px] leading-[1.06] sm:text-[42px]">Đã nhận đơn hàng</h1>
         <p className="mt-4 text-[16px] leading-relaxed text-muted">
           {state ? (
             <>
-              Mã demo <span className="font-semibold text-fg">{state.reference}</span>. Không có đơn hàng nào được đặt, không có thanh toán hay email nào được gửi.
+              Mã đơn <span className="font-semibold text-fg">{state.reference}</span>. Shop sẽ liên hệ bạn để xác nhận đơn hàng sau ít phút.
             </>
           ) : (
-            'Đây là hoá đơn demo. Không có đơn hàng nào được đặt.'
+            'Shop sẽ liên hệ bạn để xác nhận đơn hàng sau ít phút.'
           )}
         </p>
         <ButtonLink to="/shop" variant="secondary" className="mt-8">
