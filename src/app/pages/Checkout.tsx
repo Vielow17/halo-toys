@@ -80,7 +80,7 @@ export function Checkout() {
                 <input type="email" required className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="ban@email.com" />
               </Field>
               <Field label="Số điện thoại" className="block">
-                <input type="tel" required className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" placeholder="0393 633 633" />
+                <input type="tel" required className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" placeholder="+84 xxx xxx xxx" />
               </Field>
               <Field label="Địa chỉ" className="block sm:col-span-2">
                 <input type="text" required className={inputClass} value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="street-address" placeholder="Số nhà, đường, phường xã, tỉnh thành" />
