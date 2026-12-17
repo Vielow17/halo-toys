@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 
 import { FREE_SHIPPING_AT } from '../../data/products'
@@ -24,8 +24,12 @@ export function Checkout() {
   const [note, setNote] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle')
   const [error, setError] = useState('')
+  // Đặt cờ này trước khi xoá giỏ: trang vẫn còn hiển thị trong lúc chuyển
+  // trang, nên nếu không có cờ nó sẽ tự đẩy khách về /shop thay vì sang
+  // trang xác nhận đơn hàng.
+  const placed = useRef(false)
 
-  if (cart.items.length === 0) return <Navigate to="/shop" replace />
+  if (cart.items.length === 0 && !placed.current) return <Navigate to="/shop" replace />
 
   const shipping = cart.subtotal >= FREE_SHIPPING_AT ? 0 : 40000
   const total = cart.subtotal + shipping
@@ -55,6 +59,7 @@ export function Checkout() {
       // Bản tĩnh trên GitHub Pages không có máy chủ: tự tạo mã đơn tại máy.
       if (!reference) reference = `HL-${Date.now().toString(36).toUpperCase().slice(-6)}`
       const summary = { reference, email, phone, address, note, items: cart.items, total }
+      placed.current = true
       cart.clear()
       navigate(`/order/${reference}`, { state: summary })
     } catch (err) {
