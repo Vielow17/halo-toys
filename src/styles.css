@@ -5,37 +5,31 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --color-bg: #ffffff;
-  --color-surface: #f7f8fa;
-  --color-surface-2: #eef0f4;
-  --color-line: #e6e8ec;
-  --color-line-strong: #d3d7de;
-  --color-fg: #10141b;
-  --color-muted: #5b6472;
-  --color-faint: #8b93a1;
+  --color-surface: #f7f7f8;
+  --color-surface-2: #efeff1;
+  --color-line: #e9e9ec;
+  --color-line-strong: #d2d2d8;
+  --color-fg: #0b0b0d;
+  --color-muted: #6b6b73;
+  --color-faint: #9b9ba3;
   --color-accent: #e0241c;
   --color-accent-soft: #fdecea;
   --color-brand-yellow: #ffce00;
 
-  --radius-control: 12px;
-  --radius-card: 18px;
-  --radius-image: 20px;
-  --radius-dialog: 20px;
+  --radius-control: 999px;
+  --radius-card: 28px;
+  --radius-image: 22px;
+  --radius-dialog: 28px;
 
-  --shadow-soft: 0 1px 2px rgb(16 20 27 / 0.06), 0 14px 40px -18px rgb(16 20 27 / 0.22);
-  --shadow-drawer: 0 0 0 1px rgb(16 20 27 / 0.06), -24px 0 60px -24px rgb(16 20 27 / 0.35);
+  --shadow-soft: 0 1px 2px rgb(11 11 13 / 0.04), 0 18px 50px -24px rgb(11 11 13 / 0.18);
+  --shadow-drawer: 0 0 0 1px rgb(11 11 13 / 0.06), -24px 0 60px -24px rgb(11 11 13 / 0.28);
 }
 
 @layer base {
   *,
   *::before,
   *::after {
-    corner-shape: squircle;
     border-color: var(--color-line);
-  }
-  .round,
-  .round::before,
-  .round::after {
-    corner-shape: round;
   }
   html {
     background: var(--color-bg);
@@ -48,7 +42,8 @@
     color: var(--color-fg);
     font-family: var(--font-sans);
     font-size: 15px;
-    letter-spacing: -0.011em;
+    font-weight: 400;
+    letter-spacing: -0.008em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -63,11 +58,11 @@
     color: inherit;
   }
   :focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
-    outline-offset: 2px;
+    outline: 2px solid color-mix(in srgb, var(--color-fg) 45%, transparent);
+    outline-offset: 3px;
   }
   ::selection {
-    background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    background: color-mix(in srgb, var(--color-fg) 12%, transparent);
   }
   img {
     user-select: none;
@@ -83,11 +78,24 @@
   }
 }
 
+/* Tiêu đề lớn: chữ mảnh kiểu tạp chí, giống mẫu tham khảo. */
 @utility font-display {
   font-family: var(--font-sans);
-  font-weight: 800;
+  font-weight: 400;
   letter-spacing: -0.038em;
   line-height: 1.02;
+}
+
+/* Nhãn nhỏ in hoa, giãn chữ, đặt trên tiêu đề. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-fg);
 }
 
 @utility text-balance {
@@ -107,6 +115,6 @@
 
 /* Ảnh sản phẩm đặt trên nền xám rất nhạt để khung viền biến mất. */
 @utility image-frame {
-  background: #f2f3f6;
+  background: #f4f4f6;
   overflow: hidden;
 }

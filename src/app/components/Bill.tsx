@@ -38,7 +38,7 @@ export function Bill({ order }: { order: BillOrder }) {
     <div className="mx-auto w-full max-w-[440px] drop-shadow-[0_24px_44px_rgba(16,20,27,0.2)]">
       <Zigzag />
       <article className="bg-[#f6f3ea] px-6 pb-3 pt-1 text-[#111] sm:px-8">
-        <h2 className="font-display text-center text-[40px] leading-[0.95] tracking-[-0.04em] sm:text-[46px]">HALO TOYS</h2>
+        <h2 className="text-center text-[40px] font-black leading-[0.95] tracking-[-0.04em] sm:text-[46px]">HALO TOYS</h2>
         <p className="mt-2 text-center text-[10.5px] font-bold uppercase tracking-[0.3em] text-[#555]">Hoá đơn đơn hàng</p>
 
         <div className="mt-4 flex items-center justify-between font-mono text-[13px] font-bold uppercase tracking-[0.08em]">

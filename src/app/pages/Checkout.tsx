@@ -13,7 +13,7 @@ import { sendOrderEmail } from '../lib/orderEmail'
 function Field({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <label className={className}>
-      <span className="mb-1.5 block text-[13px] font-medium">{label}</span>
+      <span className="mb-2 block text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">{label}</span>
       {children}
     </label>
   )
@@ -82,11 +82,12 @@ export function Checkout() {
 
   return (
     <Container className="pt-10 sm:pt-14">
-      <h1 className="font-display text-[36px] sm:text-[44px]">Thanh toán</h1>
+      <p className="eyebrow"><span className="size-1.5 rounded-full bg-accent" />Giỏ hàng</p>
+      <h1 className="font-display mt-4 text-[40px] sm:text-[54px]">Thanh toán</h1>
       <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_420px] lg:gap-20">
         <form onSubmit={submit} className="flex flex-col gap-10">
           <section>
-            <h2 className="text-[16px] font-semibold">Thông tin đặt hàng</h2>
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.16em]">Thông tin đặt hàng</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Field label="Họ và tên" className="block sm:col-span-2">
                 <input type="text" required className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Nguyễn Văn A" />
@@ -101,7 +102,7 @@ export function Checkout() {
                 <input type="text" required className={inputClass} value={address} onChange={(e) => setAddress(e.target.value)} autoComplete="street-address" placeholder="Số nhà, đường, phường xã, tỉnh thành" />
               </Field>
               <Field label="Ghi chú" className="block sm:col-span-2">
-                <textarea rows={3} className="w-full min-w-0 resize-y rounded-control border border-line-strong bg-surface px-4 py-3 text-[15px] text-fg placeholder:text-faint transition-colors focus:border-fg focus:bg-bg focus:outline-none" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ví dụ: giao giờ hành chính, gọi trước khi giao" />
+                <textarea rows={3} className="w-full min-w-0 resize-y rounded-[22px] border border-line-strong bg-bg px-5 py-3.5 text-[15px] text-fg placeholder:text-faint transition-colors focus:border-fg focus:outline-none" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ví dụ: giao giờ hành chính, gọi trước khi giao" />
               </Field>
             </div>
           </section>
@@ -115,8 +116,8 @@ export function Checkout() {
         </form>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-card border border-line bg-surface p-6">
-            <h2 className="text-[16px] font-semibold">Đơn hàng của bạn</h2>
+          <div className="rounded-card border border-line p-6">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.16em]">Đơn hàng của bạn</h2>
             <ul className="mt-4 divide-y divide-line">
               {cart.items.map((item) => (
                 <li key={`${item.slug}-${item.option ?? ''}`} className="flex items-center gap-4 py-3">

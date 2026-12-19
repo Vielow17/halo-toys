@@ -5,15 +5,15 @@ export function About() {
   return (
     <Container className="pt-10 sm:pt-16">
       <div className="max-w-3xl">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Về HaLo Toys</p>
-        <h1 className="font-display mt-3 text-balance text-[38px] leading-[1.02] sm:text-[56px]">Cửa hàng đồ chơi lắp ghép cho những người thích tự tay xây</h1>
+        <p className="eyebrow"><span className="size-1.5 rounded-full bg-accent" />Về HaLo Toys</p>
+        <h1 className="font-display mt-5 text-balance text-[40px] leading-[1.02] sm:text-[60px]">Cửa hàng đồ chơi lắp ghép cho những người thích tự tay xây</h1>
       </div>
       <Reveal className="image-frame mt-12 aspect-[16/9] rounded-[24px]">
         <img src={asset('/images/hero.jpg')} alt="Các mô hình lắp ghép trên nền trắng" className="size-full object-cover" />
       </Reveal>
       <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_2fr]">
         <Reveal>
-          <p className="text-[24px] font-bold leading-[1.15] tracking-[-0.03em]">Bắt đầu từ 2016, với một kệ hàng và niềm tin vào đồ chơi tử tế.</p>
+          <p className="text-[26px] font-normal leading-[1.15] tracking-[-0.03em]">Bắt đầu từ 2016, với một kệ hàng và niềm tin vào đồ chơi tử tế.</p>
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-5 text-[16.5px] leading-relaxed text-muted">
           <p>
@@ -38,8 +38,8 @@ export function About() {
           ['Đổi trả', '30 ngày'],
         ].map(([label, value]) => (
           <div key={label}>
-            <dt className="text-[13px] text-muted">{label}</dt>
-            <dd className="mt-2 text-[34px] font-bold leading-none tracking-[-0.03em]">{value}</dd>
+            <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{label}</dt>
+            <dd className="mt-3 text-[36px] font-normal leading-none tracking-[-0.035em]">{value}</dd>
           </div>
         ))}
       </dl>
@@ -49,23 +49,23 @@ export function About() {
           HaLo Toys chuyên sỉ lẻ đồ chơi toàn quốc. Mọi đơn lẻ, báo giá sỉ và tư vấn chọn bộ đều nhận qua điện thoại, Zalo hoặc tin nhắn — chọn cách bạn thấy tiện nhất.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-card border border-line bg-surface p-6">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Cửa hàng</p>
+          <div className="rounded-card border border-line p-6">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">Cửa hàng</p>
             <p className="mt-2 text-[15px] font-semibold">96B Lý Tự Trọng</p>
             <p className="mt-1 text-[13.5px] text-muted">Móng Cái 1, Quảng Ninh, Việt Nam</p>
           </div>
-          <a href="tel:+84393633633" className="rounded-card border border-line bg-surface p-6 transition-colors hover:border-accent">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Điện thoại</p>
+          <a href="tel:+84393633633" className="rounded-card border border-line p-6 transition-colors hover:border-fg">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">Điện thoại</p>
             <p className="mt-2 text-[15px] font-semibold">0393 633 633</p>
             <p className="mt-1 text-[13.5px] text-muted">Gọi trực tiếp để đặt hàng</p>
           </a>
-          <a href="https://zalo.me/0393633633" target="_blank" rel="noreferrer" className="rounded-card border border-line bg-surface p-6 transition-colors hover:border-accent">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Zalo</p>
+          <a href="https://zalo.me/0393633633" target="_blank" rel="noreferrer" className="rounded-card border border-line p-6 transition-colors hover:border-fg">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">Zalo</p>
             <p className="mt-2 text-[15px] font-semibold">0393 633 633</p>
             <p className="mt-1 text-[13.5px] text-muted">Nhắn tin đặt hàng, báo giá sỉ</p>
           </a>
         </div>
-        <p className="mt-10 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Theo dõi HaLo Toys</p>
+        <p className="mt-10 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">Theo dõi HaLo Toys</p>
         <div className="mt-3 grid gap-4 sm:grid-cols-3">
           {[
             ['Facebook', "HaLo Toy's", 'Nhắn tin đặt hàng và báo giá sỉ', 'https://www.facebook.com/profile.php?id=61596809412557'],
@@ -77,9 +77,9 @@ export function About() {
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="rounded-card border border-line bg-surface p-6 transition-colors hover:border-accent"
+              className="rounded-card border border-line p-6 transition-colors hover:border-fg"
             >
-              <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{title}</p>
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">{title}</p>
               <p className="mt-2 text-[15px] font-semibold">{value}</p>
               <p className="mt-1 text-[13.5px] text-muted">{note}</p>
             </a>

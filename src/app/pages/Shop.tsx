@@ -79,8 +79,8 @@ export function Shop() {
     <Container className="pt-10 sm:pt-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">Cửa hàng</p>
-          <h1 className="font-display mt-2 text-[36px] sm:text-[46px]">
+          <p className="eyebrow"><span className="size-1.5 rounded-full bg-accent" />Cửa hàng</p>
+          <h1 className="font-display mt-4 text-[40px] sm:text-[54px]">
             {title} <span className="text-[20px] font-medium text-faint">{list.length}</span>
           </h1>
         </div>
@@ -91,7 +91,7 @@ export function Shop() {
           </Button>
           <label className="relative">
             <span className="sr-only">Sắp xếp</span>
-            <select value={sort} onChange={(e) => update({ sort: e.target.value })} className="h-10 appearance-none rounded-[10px] border border-line-strong bg-transparent pl-4 pr-9 text-[14px] focus:border-fg focus:outline-none">
+            <select value={sort} onChange={(e) => update({ sort: e.target.value })} className="h-10 appearance-none rounded-full border border-line-strong bg-transparent pl-5 pr-10 text-[12px] font-medium uppercase tracking-[0.12em] focus:border-fg focus:outline-none">
               {sortOptions.map((s) => (
                 <option key={s.key} value={s.key}>
                   {s.label}
@@ -121,7 +121,7 @@ export function Shop() {
           </motion.div>
           {list.length === 0 && (
             <div className="py-24 text-center">
-              <p className="text-[22px] font-semibold tracking-[-0.02em]">Chưa có sản phẩm trong khoảng này</p>
+              <p className="text-[24px] font-normal tracking-[-0.03em]">Chưa có sản phẩm trong khoảng này</p>
               <Button variant="secondary" className="mt-6" onClick={() => update({ category: '', price: '' })}>
                 Xoá bộ lọc
               </Button>
@@ -142,7 +142,7 @@ export function Shop() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between">
-                <p className="text-[19px] font-semibold tracking-[-0.02em]">Bộ lọc</p>
+                <p className="text-[20px] font-normal tracking-[-0.03em]">Bộ lọc</p>
                 <button type="button" aria-label="Đóng" onClick={() => setMobileOpen(false)} className="grid size-10 place-items-center rounded-control hover:bg-surface-2">
                   <X className="size-5" />
                 </button>
@@ -162,7 +162,7 @@ export function Shop() {
 function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-[13px] font-semibold">{label}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
       <ul className="mt-3 flex flex-col gap-0.5">{children}</ul>
     </div>
   )
@@ -175,7 +175,7 @@ function FilterOption({ active, onClick, children }: { active: boolean; onClick:
         type="button"
         onClick={onClick}
         aria-pressed={active}
-        className={cx('flex h-9 w-full items-center gap-2 rounded-[9px] px-2.5 text-left text-[14px] transition-colors', active ? 'bg-surface-2 font-medium text-fg' : 'text-muted hover:text-fg')}
+        className={cx('flex h-9 w-full items-center gap-2 rounded-full px-4 text-left text-[13.5px] transition-colors', active ? 'border border-fg font-medium text-fg' : 'text-muted hover:text-fg')}
       >
         {children}
       </button>

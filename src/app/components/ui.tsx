@@ -9,17 +9,17 @@ type Variant = 'primary' | 'secondary' | 'ghost'
 type Size = 'md' | 'lg' | 'sm'
 
 const base =
-  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,transform,border-color] duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
+  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-semibold uppercase tracking-[0.14em] transition-[background-color,color,transform,border-color] duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
 const variants: Record<Variant, string> = {
   primary: 'bg-fg text-bg hover:bg-accent',
   secondary: 'border border-line-strong bg-transparent text-fg hover:border-fg',
   ghost: 'text-muted hover:text-fg',
 }
-// Heights pair with inputs: sm 40, md 48, lg 56.
+// Heights pair with inputs: sm 40, md 48, lg 52. Nút dạng viên thuốc.
 const sizes: Record<Size, string> = {
-  sm: 'h-10 rounded-[10px] px-4 text-[14px]',
-  md: 'h-12 rounded-control px-6 text-[15px]',
-  lg: 'h-14 rounded-[14px] px-7 text-[16px]',
+  sm: 'h-10 rounded-full px-5 text-[11px]',
+  md: 'h-12 rounded-full px-7 text-[11.5px]',
+  lg: 'h-[52px] rounded-full px-8 text-[12px]',
 }
 
 type Props = { variant?: Variant; size?: Size; className?: string; children: ReactNode; loading?: boolean }
@@ -41,7 +41,7 @@ export function ButtonLink({ variant = 'primary', size = 'md', className, childr
 }
 
 export const inputClass =
-  'h-12 w-full min-w-0 rounded-control border border-line-strong bg-surface px-4 text-[15px] text-fg placeholder:text-faint transition-colors focus:border-fg focus:bg-bg focus:outline-none'
+  'h-12 w-full min-w-0 rounded-full border border-line-strong bg-bg px-5 text-[15px] text-fg placeholder:text-faint transition-colors focus:border-fg focus:outline-none'
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cx('mx-auto w-full max-w-[1280px] px-5 sm:px-8', className)}>{children}</div>
@@ -61,12 +61,12 @@ export function Reveal({ children, delay = 0, className, y = 20 }: { children: R
   )
 }
 
-export function SectionTitle({ eyebrow, title, action, className }: { eyebrow?: string; title: string; action?: ReactNode; className?: string }) {
+export function SectionTitle({ eyebrow: label, title, action, className }: { eyebrow?: string; title: string; action?: ReactNode; className?: string }) {
   return (
     <div className={cx('flex items-end justify-between gap-6', className)}>
       <div>
-        {eyebrow && <p className="mb-2 text-[13px] text-muted">{eyebrow}</p>}
-        <h2 className="font-display text-balance text-[36px] sm:text-[44px]">{title}</h2>
+        {label && <p className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted"><span className="size-1.5 rounded-full bg-accent" />{label}</p>}
+        <h2 className="font-display text-balance text-[36px] sm:text-[48px]">{title}</h2>
       </div>
       {action}
     </div>
@@ -75,12 +75,12 @@ export function SectionTitle({ eyebrow, title, action, className }: { eyebrow?: 
 
 export function Stepper({ value, onChange, min = 1, className }: { value: number; onChange: (v: number) => void; min?: number; className?: string }) {
   return (
-    <div className={cx('grid h-12 grid-cols-[48px_1fr_48px] items-center rounded-control border border-line-strong text-[15px]', className)}>
-      <button type="button" aria-label="Decrease" onClick={() => onChange(Math.max(min, value - 1))} className="h-full rounded-l-control text-muted transition-colors hover:text-fg">
+    <div className={cx('grid h-12 grid-cols-[48px_1fr_48px] items-center rounded-full border border-line-strong text-[15px]', className)}>
+      <button type="button" aria-label="Decrease" onClick={() => onChange(Math.max(min, value - 1))} className="h-full rounded-l-full text-muted transition-colors hover:text-fg">
         −
       </button>
       <span className="text-center tabular-nums">{value}</span>
-      <button type="button" aria-label="Increase" onClick={() => onChange(value + 1)} className="h-full rounded-r-control text-muted transition-colors hover:text-fg">
+      <button type="button" aria-label="Increase" onClick={() => onChange(value + 1)} className="h-full rounded-r-full text-muted transition-colors hover:text-fg">
         +
       </button>
     </div>

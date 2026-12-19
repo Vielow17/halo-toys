@@ -46,7 +46,7 @@ export function CartDrawer() {
             className="absolute inset-y-2 right-2 flex w-[calc(100%-16px)] max-w-[440px] flex-col rounded-dialog bg-bg shadow-drawer"
           >
             <header className="flex h-16 items-center justify-between border-b border-line px-6">
-              <h2 className="text-[17px] font-semibold">
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.16em]">
                 Giỏ hàng {cart.count > 0 && <span className="ml-1.5 text-[14px] font-normal text-muted">{cart.count} sản phẩm</span>}
               </h2>
               <button type="button" aria-label="Đóng" onClick={() => cart.setOpen(false)} className="grid size-10 place-items-center rounded-control transition-colors hover:bg-surface-2">
@@ -57,7 +57,7 @@ export function CartDrawer() {
             {cart.items.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
                 <ShoppingBag className="size-6 text-faint" />
-                <p className="mt-4 text-[21px] font-semibold tracking-[-0.02em]">Giỏ hàng đang trống</p>
+                <p className="mt-4 text-[24px] font-normal tracking-[-0.03em]">Giỏ hàng đang trống</p>
                 <p className="mt-1 text-[14px] text-muted">Chọn vài bộ lắp ghép để bắt đầu nhé.</p>
                 <Button
                   variant="secondary"
@@ -74,8 +74,8 @@ export function CartDrawer() {
               <>
                 <div className="px-6 pt-5">
                   <p className="text-[13px] text-muted">{remaining > 0 ? `Thêm ${money(remaining)} để được miễn phí giao hàng` : 'Đơn của bạn được miễn phí giao hàng'}</p>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-[3px] bg-surface-2">
-                    <motion.div className="h-full rounded-[3px] bg-accent" initial={false} animate={{ width: `${progress * 100}%` }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
+                  <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-surface-2">
+                    <motion.div className="h-full rounded-full bg-fg" initial={false} animate={{ width: `${progress * 100}%` }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
                   </div>
                 </div>
 
@@ -91,7 +91,7 @@ export function CartDrawer() {
                         className="overflow-hidden"
                       >
                         <div className="flex gap-4 py-4">
-                          <Link to={`/product/${item.slug}`} onClick={() => cart.setOpen(false)} className="image-frame size-[88px] shrink-0 rounded-[12px]">
+                          <Link to={`/product/${item.slug}`} onClick={() => cart.setOpen(false)} className="image-frame size-[88px] shrink-0 rounded-[16px]">
                             <img src={item.product.image} alt="" className="size-full object-cover" />
                           </Link>
                           <div className="flex min-w-0 flex-1 flex-col">
@@ -103,7 +103,7 @@ export function CartDrawer() {
                               <p className="shrink-0 text-[14px] tabular-nums">{money(item.product.price * item.quantity)}</p>
                             </div>
                             <div className="mt-auto flex items-center justify-between">
-                              <div className="grid h-9 grid-cols-[36px_32px_36px] items-center rounded-[9px] border border-line-strong text-[14px]">
+                              <div className="grid h-9 grid-cols-[36px_32px_36px] items-center rounded-full border border-line-strong text-[14px]">
                                 <button type="button" aria-label="Giảm" onClick={() => cart.setQuantity(item.slug, item.option, item.quantity - 1)} className="h-full text-muted hover:text-fg">
                                   −
                                 </button>

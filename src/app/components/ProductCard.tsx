@@ -30,7 +30,7 @@ export function ProductCard({ product, index = 0, priority }: { product: Product
       className="group"
     >
       <Link to={`/product/${product.slug}`} className="block">
-        <div className="image-frame relative aspect-[3/4] rounded-image">
+        <div className="image-frame relative aspect-[3/4] rounded-[22px]">
           <img
             src={product.image}
             alt={product.name}
@@ -40,8 +40,8 @@ export function ProductCard({ product, index = 0, priority }: { product: Product
           {product.badge && (
             <span
               className={cx(
-                'absolute left-3 top-3 rounded-[8px] px-2.5 py-1 text-[12px] font-semibold backdrop-blur',
-                product.badge === 'Low stock' ? 'bg-accent text-white' : product.badge === 'New' ? 'bg-brand-yellow text-fg' : 'bg-surface/95 text-fg',
+                'absolute left-4 top-4 rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur',
+                product.badge === 'Low stock' ? 'bg-accent text-white' : product.badge === 'New' ? 'bg-bg/95 text-fg' : 'bg-bg/95 text-fg',
               )}
             >
               {badgeLabel(product.badge)}
@@ -51,20 +51,20 @@ export function ProductCard({ product, index = 0, priority }: { product: Product
             type="button"
             onClick={quickAdd}
             className={cx(
-              'absolute inset-x-3 bottom-3 h-11 translate-y-2 rounded-[10px] bg-fg text-[14px] font-semibold text-bg opacity-0 transition-[opacity,transform,background-color] duration-300 hover:bg-accent group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100',
+              'absolute inset-x-4 bottom-4 h-11 translate-y-2 rounded-full bg-fg text-[10.5px] font-semibold uppercase tracking-[0.14em] text-bg opacity-0 transition-[opacity,transform,background-color] duration-300 hover:bg-accent group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100',
               added && 'bg-accent hover:bg-accent',
             )}
           >
             {hasOptions ? 'Chọn mẫu' : added ? 'Đã thêm vào giỏ' : 'Thêm vào giỏ'}
           </button>
         </div>
-        <div className="mt-3.5 flex items-start justify-between gap-3">
+        <div className="mt-4 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="line-clamp-2 text-[15px] font-semibold leading-[1.25]">{product.name}</h3>
-            <p className="mt-0.5 truncate text-[13px] text-muted">{product.short}</p>
+            <h3 className="line-clamp-2 text-[15px] font-medium leading-[1.3] tracking-[-0.015em]">{product.name}</h3>
+            <p className="mt-1 truncate text-[12.5px] text-muted">{product.short}</p>
           </div>
-          <p className="shrink-0 text-[14.5px] font-medium tabular-nums">
-            {product.compareAt && <span className="mr-2 text-[13px] font-normal text-faint line-through">{money(product.compareAt)}</span>}
+          <p className="shrink-0 text-[13.5px] font-medium tabular-nums">
+            {product.compareAt && <span className="mr-2 text-[12.5px] font-normal text-faint line-through">{money(product.compareAt)}</span>}
             {money(product.price)}
           </p>
         </div>

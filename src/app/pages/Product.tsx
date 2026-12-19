@@ -76,7 +76,7 @@ export function Product() {
 
   return (
     <Container className="pt-6 sm:pt-10">
-      <Link to="/shop" className="inline-flex h-9 items-center gap-1.5 text-[14px] text-muted transition-colors hover:text-fg">
+      <Link to="/shop" className="inline-flex h-9 items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:text-fg">
         <ArrowLeft className="size-4" />
         Cửa hàng
       </Link>
@@ -99,7 +99,7 @@ export function Product() {
                   setView(i)
                   setPaused(false)
                 }}
-                className={cx('image-frame aspect-[3/4] rounded-[10px] border-2 transition-colors', view === i ? 'border-fg' : 'border-transparent')}
+                className={cx('image-frame aspect-[3/4] rounded-[14px] border-2 transition-colors', view === i ? 'border-fg' : 'border-transparent')}
               >
                 <img src={v.src} alt="" className="size-full object-cover" style={v.style} />
               </button>
@@ -178,7 +178,7 @@ export function Product() {
             {product.badge && (
               <span
                 className={cx(
-                  'absolute left-4 top-4 z-30 rounded-[8px] px-2.5 py-1 text-[12px] font-semibold',
+                  'absolute left-4 top-4 z-30 rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]',
                   product.badge === 'Low stock' ? 'bg-accent text-white' : product.badge === 'New' ? 'bg-brand-yellow text-fg' : 'bg-bg/95 text-fg',
                 )}
               >
@@ -189,8 +189,8 @@ export function Product() {
         </div>
 
         <div className="lg:pt-4">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-accent">{categoryLabel(product.category)}</p>
-          <h1 className="font-display mt-2.5 text-[32px] leading-[1.06] sm:text-[42px]">{product.name}</h1>
+          <p className="eyebrow"><span className="size-1.5 rounded-full bg-accent" />{categoryLabel(product.category)}</p>
+          <h1 className="font-display mt-4 text-[34px] leading-[1.04] sm:text-[46px]">{product.name}</h1>
           <div className="mt-4 flex items-baseline gap-3">
             <p className="text-[22px] font-semibold tabular-nums">{money(product.price)}</p>
             {product.compareAt && <p className="text-[15px] text-faint line-through">{money(product.compareAt)}</p>}
@@ -201,7 +201,7 @@ export function Product() {
           {options.length > 0 && (
             <div className="mt-8">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="text-[15px] font-semibold">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em]">
                   Chọn mẫu <span className="font-normal text-accent">*</span>
                 </p>
                 <p className="text-[13.5px] text-muted">{option ? `Đã chọn: ${option}` : 'Chọn một mẫu để mua'}</p>
@@ -217,11 +217,11 @@ export function Product() {
                       aria-checked={active}
                       onClick={() => pickOption(o.label)}
                       className={cx(
-                        'flex items-center gap-2.5 rounded-[12px] border-2 p-1.5 pr-2.5 text-left transition-colors',
+                        'flex items-center gap-2.5 rounded-[16px] border-2 p-1.5 pr-3 text-left transition-colors',
                         active ? 'border-fg bg-surface-2' : 'border-line hover:border-fg/40',
                       )}
                     >
-                      <span className="image-frame size-11 shrink-0 overflow-hidden rounded-[8px]">
+                      <span className="image-frame size-11 shrink-0 overflow-hidden rounded-[11px]">
                         <img src={o.image} alt="" className="size-full object-cover" loading="lazy" />
                       </span>
                       <span className="min-w-0 text-[13px] font-medium leading-tight">{o.label}</span>
@@ -260,7 +260,7 @@ export function Product() {
               const isOpen = open === i
               return (
                 <li key={s.title}>
-                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex h-14 w-full items-center justify-between text-left text-[15px] font-semibold">
+                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex h-14 w-full items-center justify-between text-left text-[13px] font-semibold uppercase tracking-[0.12em]">
                     {s.title}
                     {isOpen ? <Minus className="size-4 text-muted" /> : <Plus className="size-4 text-muted" />}
                   </button>
@@ -283,7 +283,7 @@ export function Product() {
       </div>
 
       <section className="pt-24 sm:pt-32">
-        <h2 className="font-display text-[30px] sm:text-[36px]">Có thể bạn cũng thích</h2>
+        <h2 className="font-display text-[32px] sm:text-[42px]">Có thể bạn cũng thích</h2>
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
           {related.map((p, i) => (
             <ProductCard key={p.slug} product={p} index={i} />
