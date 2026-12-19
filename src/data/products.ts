@@ -31,7 +31,7 @@ export interface Product {
   category: Category
   image: string
   images?: string[]
-  // Các mẫu để khách chọn trên trang sản phẩm (ví dụ từng CLB của giày bóng đá).
+  // Các mẫu để khách chọn trên trang sản phẩm (ví dụ các mẫu của cùng một sản phẩm).
   options?: ProductOption[]
   badge?: 'New' | 'Bestseller' | 'Low stock'
   short: string
@@ -181,28 +181,6 @@ const rawProducts: Product[] = [
       'Mô hình cầu thủ Cristiano Ronaldo trong tư thế ăn mừng, đi kèm hộp và bệ trưng bày. Món quà cho người hâm mộ CR7.',
     details: ['Mã CR7-S001 · 854 chi tiết', 'Dành cho 12 tuổi trở lên', 'Kèm bệ trưng bày, bóng và nền số 7'],
     materials: 'Nhựa ABS, chi tiết in sẵn. Trưng nơi khô ráo, tránh ánh nắng trực tiếp.',
-  },
-  {
-    slug: 'giay-bong-da-cac-clb',
-    name: 'Giày bóng đá LEGO — Bộ sưu tập CLB',
-    price: 500000,
-    category: 'sport',
-    image: '/images/sfc-1.jpg',
-    badge: 'New',
-    short: '7 mẫu · chọn CLB yêu thích',
-    description:
-      'Mô hình chiếc giày bóng đá lắp ghép, in huy hiệu CLB và tên đội cùng năm trên bệ đen. Chọn mẫu đội bóng bạn thích: Arsenal, Barcelona, Liverpool, Man City, Real Madrid, Man United hoặc 49ers. Mỗi mẫu là một món trưng bày cho người hâm mộ.',
-    details: ['Mã SFC-G001 – SFC-G007', 'Chọn mẫu: Arsenal 2026, Barcelona 2026, Liverpool 2026, Man City 2026, Real Madrid 2024, Man United 2026, 49ers 2026', 'Bệ trưng bày in tên CLB và năm', 'Kèm sách hướng dẫn lắp ghép'],
-    materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
-    options: [
-      { label: 'Arsenal 2026', image: '/images/sfc-2.jpg' },
-      { label: 'Barcelona 2026', image: '/images/sfc-3.jpg' },
-      { label: 'Liverpool 2026', image: '/images/sfc-4.jpg' },
-      { label: 'Man City 2026', image: '/images/sfc-5.jpg' },
-      { label: 'Real Madrid 2024', image: '/images/sfc-6.jpg' },
-      { label: 'Man United 2026', image: '/images/sfc-7.jpg' },
-      { label: '49ers 2026', image: '/images/sfc-8.jpg' },
-    ],
   },
   {
     slug: 'mo-hinh-messi-so-10',

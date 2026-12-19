@@ -27,8 +27,6 @@ const jobs: Job[] = [
   { dir: 'SPORT/MESSI 1/Messi S001', prefix: 'messi-001' },
   { dir: 'SPORT/CR7', prefix: 'cr7-s001' },
   { dir: 'SPORT/mess - V002', prefix: 'messi-s002' },
-  // SFC: mỗi ảnh là một CLB riêng, không có file main.
-  { dir: 'SPORT/SFC', prefix: 'sfc', numbered: (i) => `sfc-${i}` },
 ]
 
 const natural = (a: string, b: string) => a.localeCompare(b, 'vi', { numeric: true })
@@ -51,7 +49,6 @@ for (const job of jobs) {
     console.log(`BỎ QUA ${job.dir}: không có ảnh`)
     continue
   }
-  // SFC dùng ảnh phẳng, không có main.
   const mains = job.numbered ? [] : files.filter(isMain)
   const rest = job.numbered ? files : files.filter((f) => !isMain(f))
   const targets: { file: string; out: string }[] = [

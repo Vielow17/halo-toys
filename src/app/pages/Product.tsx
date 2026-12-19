@@ -31,7 +31,7 @@ export function Product() {
 
   if (!product) return <Navigate to="/shop" replace />
 
-  // Sản phẩm có nhiều mẫu (ví dụ giày bóng đá các CLB) thì gallery gồm ảnh bộ
+  // Sản phẩm có nhiều mẫu (ví dụ các mẫu của cùng một sản phẩm) thì gallery gồm ảnh bộ
   // sưu tập và ảnh từng mẫu để khách xem trước. Sản phẩm có nhiều ảnh thật thì
   // dùng luôn làm gallery. Sản phẩm chỉ có một ảnh thì cắt thành ba khung
   // (toàn cảnh và hai góc cận) để không bị trống.
