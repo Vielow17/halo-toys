@@ -14,6 +14,7 @@ export function Product() {
   const product = slug ? bySlug(slug) : undefined
   const cart = useCart()
   const [quantity, setQuantity] = useState(1)
+  const [option, setOption] = useState<string | undefined>(undefined)
   const [view, setView] = useState(0)
   const [added, setAdded] = useState(false)
   const [open, setOpen] = useState<number | null>(0)
@@ -23,28 +24,35 @@ export function Product() {
 
   useEffect(() => {
     setQuantity(1)
+    setOption(undefined)
     setView(0)
     window.scrollTo({ top: 0 })
   }, [product])
 
   if (!product) return <Navigate to="/shop" replace />
 
-  // Sản phẩm có nhiều ảnh thật thì dùng luôn làm gallery. Sản phẩm chỉ có một
-  // ảnh thì cắt thành ba khung (toàn cảnh và hai góc cận) để không bị trống.
-  const views = product.images?.length
-    ? product.images.map((src, i) => ({ label: `Ảnh ${i + 1}`, src, style: {} }))
-    : [
-        { label: 'Toàn cảnh', src: product.image, style: {} },
-        { label: 'Chi tiết', src: product.image, style: { transform: 'scale(1.8)', transformOrigin: '50% 35%' } },
-        { label: 'Góc cận', src: product.image, style: { transform: 'scale(2.4)', transformOrigin: '50% 70%' } },
-      ]
+  // Sản phẩm có nhiều mẫu (ví dụ giày bóng đá các CLB) thì gallery gồm ảnh bộ
+  // sưu tập và ảnh từng mẫu để khách xem trước. Sản phẩm có nhiều ảnh thật thì
+  // dùng luôn làm gallery. Sản phẩm chỉ có một ảnh thì cắt thành ba khung
+  // (toàn cảnh và hai góc cận) để không bị trống.
+  const options = product.options ?? []
+  const views = options.length
+    ? [{ label: 'Bộ sưu tập', src: product.image, style: {} }, ...options.map((o) => ({ label: o.label, src: o.image, style: {} }))]
+    : product.images?.length
+      ? product.images.map((src, i) => ({ label: `Ảnh ${i + 1}`, src, style: {} }))
+      : [
+          { label: 'Toàn cảnh', src: product.image, style: {} },
+          { label: 'Chi tiết', src: product.image, style: { transform: 'scale(1.8)', transformOrigin: '50% 35%' } },
+          { label: 'Góc cận', src: product.image, style: { transform: 'scale(2.4)', transformOrigin: '50% 70%' } },
+        ]
   // Tự chạy slide ảnh: 2,3 giây đổi ảnh một lần. Dừng khi rê chuột vào ảnh
   // hoặc khi khách chạm/đặt tay lên ảnh trên điện thoại.
+  // Khi khách đã chọn mẫu thì dừng tự chạy để ảnh đứng yên đúng mẫu đó.
   useEffect(() => {
-    if (paused || views.length < 2 || lens) return
+    if (paused || lens || option || views.length < 2) return
     const id = window.setTimeout(() => setView((v) => (v + 1) % views.length), 2300)
     return () => window.clearTimeout(id)
-  }, [paused, view, views.length, lens])
+  }, [paused, view, views.length, lens, option])
 
   const related = products.filter((p) => p.slug !== product.slug && (p.category === product.category || p.featured)).slice(0, 4)
   const sections = [
@@ -53,8 +61,15 @@ export function Product() {
     { title: 'Giao hàng & đổi trả', body: ['Giao trong 24 giờ tại nội thành, 2–4 ngày các tỉnh. Miễn phí cho đơn từ 1.500.000₫.', 'Đổi trả trong 30 ngày nếu sản phẩm lỗi hoặc còn nguyên hộp.'] },
   ]
 
+  function pickOption(label: string) {
+    setOption((current) => (current === label ? undefined : label))
+    setView(options.findIndex((o) => o.label === label) + 1)
+    setAdded(false)
+  }
+
   function add() {
-    cart.add(product!, undefined, quantity)
+    if (options.length && !option) return
+    cart.add(product!, option, quantity)
     setAdded(true)
     window.setTimeout(() => setAdded(false), 1600)
   }
@@ -183,14 +198,56 @@ export function Product() {
           </div>
           <p className="mt-6 text-pretty text-[16px] leading-relaxed text-muted">{product.description}</p>
 
+          {options.length > 0 && (
+            <div className="mt-8">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="text-[15px] font-semibold">
+                  Chọn mẫu <span className="font-normal text-accent">*</span>
+                </p>
+                <p className="text-[13.5px] text-muted">{option ? `Đã chọn: ${option}` : 'Chọn một mẫu để mua'}</p>
+              </div>
+              <div role="radiogroup" aria-label="Chọn mẫu" className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {options.map((o) => {
+                  const active = option === o.label
+                  return (
+                    <button
+                      key={o.label}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => pickOption(o.label)}
+                      className={cx(
+                        'flex items-center gap-2.5 rounded-[12px] border-2 p-1.5 pr-2.5 text-left transition-colors',
+                        active ? 'border-fg bg-surface-2' : 'border-line hover:border-fg/40',
+                      )}
+                    >
+                      <span className="image-frame size-11 shrink-0 overflow-hidden rounded-[8px]">
+                        <img src={o.image} alt="" className="size-full object-cover" loading="lazy" />
+                      </span>
+                      <span className="min-w-0 text-[13px] font-medium leading-tight">{o.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              {!option && <p className="mt-2.5 text-[13px] text-muted">Giá mỗi mẫu: {money(product.price)}.</p>}
+            </div>
+          )}
+
           <div className="mt-8 grid grid-cols-[144px_1fr] gap-3">
             <Stepper value={quantity} onChange={setQuantity} />
-            <Button size="md" onClick={add} className={cx('h-12 w-full', added && 'bg-accent hover:bg-accent')}>
+            <Button
+              size="md"
+              onClick={add}
+              disabled={options.length > 0 && !option}
+              className={cx('h-12 w-full disabled:cursor-not-allowed disabled:opacity-45', added && 'bg-accent hover:bg-accent')}
+            >
               {added ? (
                 <>
                   <Check />
                   Đã thêm vào giỏ
                 </>
+              ) : options.length > 0 && !option ? (
+                'Chọn mẫu để thêm vào giỏ'
               ) : (
                 `Thêm vào giỏ · ${money(product.price * quantity)}`
               )}

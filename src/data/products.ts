@@ -18,6 +18,11 @@ const rawCategories: { key: Category; label: string; image: string; blurb: strin
   { key: 'decor', label: 'DECOR', image: '/images/up-001-main.jpg', blurb: 'Mô hình trang trí, phim ảnh' },
 ]
 
+export interface ProductOption {
+  label: string
+  image: string
+}
+
 export interface Product {
   slug: string
   name: string
@@ -26,6 +31,8 @@ export interface Product {
   category: Category
   image: string
   images?: string[]
+  // Các mẫu để khách chọn trên trang sản phẩm (ví dụ từng CLB của giày bóng đá).
+  options?: ProductOption[]
   badge?: 'New' | 'Bestseller' | 'Low stock'
   short: string
   description: string
@@ -176,90 +183,26 @@ const rawProducts: Product[] = [
     materials: 'Nhựa ABS, chi tiết in sẵn. Trưng nơi khô ráo, tránh ánh nắng trực tiếp.',
   },
   {
-    slug: 'giay-bong-da-arsenal-2026',
-    name: 'Giày bóng đá Arsenal 2026',
+    slug: 'giay-bong-da-cac-clb',
+    name: 'Giày bóng đá LEGO — Bộ sưu tập CLB',
     price: 500000,
     category: 'sport',
     image: '/images/sfc-1.jpg',
     badge: 'New',
-    short: 'Mô hình giày · bệ Arsenal',
+    short: '7 mẫu · chọn CLB yêu thích',
     description:
-      'Mô hình chiếc giày bóng đá phối vàng đen, in huy hiệu Arsenal và dòng chữ “ARSENAL - 2026” trên bệ đen. Món trưng bày cho người hâm mộ Pháo thủ.',
-    details: ['Mã SFC-G001', 'Bệ trưng bày in tên CLB và năm', 'Kèm sách hướng dẫn lắp ghép'],
+      'Mô hình chiếc giày bóng đá lắp ghép, in huy hiệu CLB và tên đội cùng năm trên bệ đen. Chọn mẫu đội bóng bạn thích: Arsenal, Barcelona, Liverpool, Man City, Real Madrid, Man United hoặc 49ers. Mỗi mẫu là một món trưng bày cho người hâm mộ.',
+    details: ['Mã SFC-G001 – SFC-G007', 'Chọn mẫu: Arsenal 2026, Barcelona 2026, Liverpool 2026, Man City 2026, Real Madrid 2024, Man United 2026, 49ers 2026', 'Bệ trưng bày in tên CLB và năm', 'Kèm sách hướng dẫn lắp ghép'],
     materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
-  },
-  {
-    slug: 'giay-bong-da-barcelona-2026',
-    name: 'Giày bóng đá Barcelona 2026',
-    price: 500000,
-    category: 'sport',
-    image: '/images/sfc-2.jpg',
-    badge: 'New',
-    short: 'Mô hình giày · bệ Barça',
-    description:
-      'Mô hình giày bóng đá phối xanh đỏ đặc trưng Barcelona, in huy hiệu CLB và dòng chữ “FC BARCELONA - 2026” trên bệ đen.',
-    details: ['Mã SFC-G002', 'Bệ trưng bày in tên CLB và năm', 'Kèm sách hướng dẫn lắp ghép'],
-    materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
-  },
-  {
-    slug: 'giay-bong-da-liverpool-2026',
-    name: 'Giày bóng đá Liverpool 2026',
-    price: 500000,
-    category: 'sport',
-    image: '/images/sfc-3.jpg',
-    short: 'Mô hình giày · bệ Anfield',
-    description:
-      'Mô hình giày bóng đá đỏ trắng của Liverpool, in huy hiệu và dòng chữ “ANFIELD - LIVERPOOL” trên bệ đen.',
-    details: ['Mã SFC-G003', 'Bệ trưng bày in tên sân và CLB', 'Kèm sách hướng dẫn lắp ghép'],
-    materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
-  },
-  {
-    slug: 'giay-bong-da-man-city-2026',
-    name: 'Giày bóng đá Man City 2026',
-    price: 500000,
-    category: 'sport',
-    image: '/images/sfc-4.jpg',
-    short: 'Mô hình giày · bệ Man City',
-    description:
-      'Mô hình giày bóng đá xanh da trời của Manchester City, in huy hiệu CLB và dòng chữ “MANCHESTER CITY - 2026” trên bệ đen.',
-    details: ['Mã SFC-G004', 'Bệ trưng bày in tên CLB và năm', 'Kèm sách hướng dẫn lắp ghép'],
-    materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
-  },
-  {
-    slug: 'giay-bong-da-real-madrid-2026',
-    name: 'Giày bóng đá Real Madrid 2024',
-    price: 500000,
-    category: 'sport',
-    image: '/images/sfc-5.jpg',
-    short: 'Mô hình giày · bệ Real',
-    description:
-      'Mô hình giày bóng đá trắng vàng của Real Madrid, in huy hiệu CLB và dòng chữ “REAL MADRID - 2024” trên bệ đen.',
-    details: ['Mã SFC-G005', 'Bệ trưng bày in “REAL MADRID - 2024”', 'Kèm sách hướng dẫn lắp ghép'],
-    materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
-  },
-  {
-    slug: 'giay-bong-da-man-united-2026',
-    name: 'Giày bóng đá Man United 2026',
-    price: 500000,
-    category: 'sport',
-    image: '/images/sfc-6.jpg',
-    short: 'Mô hình giày · bệ MU',
-    description:
-      'Mô hình giày bóng đá đỏ đen của Manchester United, in huy hiệu CLB và dòng chữ “MAN UNITED - 2026” trên bệ đen.',
-    details: ['Mã SFC-G006', 'Bệ trưng bày in tên CLB và năm', 'Kèm sách hướng dẫn lắp ghép'],
-    materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
-  },
-  {
-    slug: 'giay-bong-da-49ers-2026',
-    name: 'Giày bóng bầu dục 49ers 2026',
-    price: 500000,
-    category: 'sport',
-    image: '/images/sfc-7.jpg',
-    short: 'Mô hình giày · bệ 49ers',
-    description:
-      'Mô hình giày thể thao phối đỏ vàng của đội San Francisco 49ers, in logo SF và dòng chữ “49ERS - 2026” trên bệ đen.',
-    details: ['Mã SFC-G007', 'Bệ trưng bày in tên đội và năm', 'Kèm sách hướng dẫn lắp ghép'],
-    materials: 'Nhựa ABS. Lau bụi bằng khăn mềm.',
+    options: [
+      { label: 'Arsenal 2026', image: '/images/sfc-2.jpg' },
+      { label: 'Barcelona 2026', image: '/images/sfc-3.jpg' },
+      { label: 'Liverpool 2026', image: '/images/sfc-4.jpg' },
+      { label: 'Man City 2026', image: '/images/sfc-5.jpg' },
+      { label: 'Real Madrid 2024', image: '/images/sfc-6.jpg' },
+      { label: 'Man United 2026', image: '/images/sfc-7.jpg' },
+      { label: '49ers 2026', image: '/images/sfc-8.jpg' },
+    ],
   },
   {
     slug: 'mo-hinh-messi-so-10',
@@ -366,6 +309,7 @@ export const products: Product[] = rawProducts.map((p) => ({
   ...p,
   image: asset(p.image),
   images: p.images?.map(asset),
+  options: p.options?.map((o) => ({ ...o, image: asset(o.image) })),
 }))
 
 export const categories = rawCategories.map((c) => ({ ...c, image: asset(c.image) }))

@@ -1,7 +1,18 @@
 {
   "entrypoint": "index.js",
   "compatibilityDate": "2026-09-29",
-  "modules": [{ "name": "index.js", "type": "esm", "path": "./dist/store/index.js" }],
-  "assetsDirectory": "./dist/client",
+  "modules": [
+    {
+      "name": "index.js",
+      "type": "esm",
+      "path": "./dist/store/index.js"
+    },
+    {
+      "name": "assets/fetch_agentmail-Do4_K-hp.js",
+      "type": "esm",
+      "path": "./dist/store/assets/fetch_agentmail-Do4_K-hp.js"
+    }
+  ],
+  "assetsDirectory": "./dist/api-host",
   "spa": true
 }

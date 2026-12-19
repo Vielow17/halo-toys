@@ -21,6 +21,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      # Khi máy chủ gửi mail trên Freebuff Sites đã chạy, thêm biến này vào lệnh build:
+      # VITE_ORDER_API_URL=https://halo-toys-2t3q33.freebuff.site
       - run: BASE_PATH=/halo-toys/ bunx vite build --config vite.config.pages.ts
       # GitHub Pages không có server, nên chép index.html thành 404.html
       # để mở thẳng một đường dẫn con (ví dụ /product/...) vẫn chạy.

@@ -1,0 +1,9 @@
+# Sao chép tệp này thành .dev.vars để chạy local (xem README).
+# Để trống các giá trị bí mật; không ghi khóa thật vào tệp được theo dõi bởi Git.
+RESEND_API_KEY=
+# Tùy chọn: địa chỉ gửi đã xác minh trên Resend (mặc định onboarding@resend.dev).
+RESEND_FROM=
+# Tùy chọn: AgentMail chỉ dùng cho webhook tự trả lời khách.
+AGENTMAIL_API_KEY=
+AGENTMAIL_WEBHOOK_SECRET=
+AGENTMAIL_INBOX_ID=

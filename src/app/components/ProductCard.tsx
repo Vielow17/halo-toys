@@ -10,7 +10,11 @@ export function ProductCard({ product, index = 0, priority }: { product: Product
   const cart = useCart()
   const [added, setAdded] = useState(false)
 
+  const hasOptions = Boolean(product.options?.length)
+
   function quickAdd(e: React.MouseEvent) {
+    // Sản phẩm có mẫu cần chọn trên trang sản phẩm, không thêm nhanh từ thẻ.
+    if (hasOptions) return
     e.preventDefault()
     cart.add(product)
     setAdded(true)
@@ -51,7 +55,7 @@ export function ProductCard({ product, index = 0, priority }: { product: Product
               added && 'bg-accent hover:bg-accent',
             )}
           >
-            {added ? 'Đã thêm vào giỏ' : 'Thêm vào giỏ'}
+            {hasOptions ? 'Chọn mẫu' : added ? 'Đã thêm vào giỏ' : 'Thêm vào giỏ'}
           </button>
         </div>
         <div className="mt-3.5 flex items-start justify-between gap-3">
