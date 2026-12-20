@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useMotionValue } from 'motion/react'
 import { ArrowLeft, Check, Minus, Plus, RefreshCcw, Truck } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 
 import { badgeLabel, bySlug, categoryLabel, products } from '../../data/products'
@@ -21,6 +21,10 @@ export function Product() {
   const [paused, setPaused] = useState(false)
   // Vị trí con trỏ (tính theo %) trong khung ảnh chính, dùng cho kính lúp.
   const [lens, setLens] = useState<{ x: number; y: number } | null>(null)
+  // Vuốt ảnh bằng ngón tay: theo dõi điểm chạm, độ lệch ngang và hướng trượt.
+  const dragX = useMotionValue(0)
+  const touch = useRef<{ x: number; y: number; dx: number; horizontal: boolean } | null>(null)
+  const [dir, setDir] = useState(1)
 
   useEffect(() => {
     setQuantity(1)
@@ -68,6 +72,19 @@ export function Product() {
     setAdded(false)
   }
 
+  // Chuyển ảnh sang trước (delta = 1) hoặc lùi (delta = -1), quay vòng khi hết ảnh.
+  function step(delta: number) {
+    if (views.length < 2) return
+    setDir(delta < 0 ? -1 : 1)
+    setView((v) => (v + delta + views.length) % views.length)
+  }
+
+  function goTo(index: number) {
+    setDir(index >= view ? 1 : -1)
+    setView(index)
+    setPaused(false)
+  }
+
   function add() {
     if (options.length && !option) return
     cart.add(product!, option, quantity)
@@ -88,8 +105,6 @@ export function Product() {
             className="grid gap-3 sm:grid-cols-[72px_1fr] sm:gap-4"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
-            onTouchStart={() => setPaused(true)}
-            onTouchEnd={() => setPaused(false)}
           >
             <div className="order-2 flex gap-2.5 overflow-x-auto pb-1 scrollbar-none sm:order-1 sm:max-h-[600px] sm:flex-col sm:overflow-y-auto sm:pb-0">
               {views.map((v, i) => (
@@ -97,10 +112,7 @@ export function Product() {
                   key={v.label}
                   type="button"
                   aria-label={v.label}
-                  onClick={() => {
-                    setView(i)
-                    setPaused(false)
-                  }}
+                  onClick={() => goTo(i)}
                   className={cx(
                     'image-frame aspect-[3/4] w-[64px] shrink-0 rounded-[16px] border-2 p-0.5 transition-[border-color,opacity] sm:w-[72px]',
                     view === i ? 'border-fg opacity-100' : 'border-transparent opacity-70 hover:opacity-100',
@@ -115,7 +127,36 @@ export function Product() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="image-frame relative order-1 aspect-[4/5] cursor-zoom-in self-start overflow-hidden rounded-[32px] border border-white/70 shadow-card sm:sticky sm:top-28 sm:aspect-[4/4.6] sm:order-2"
+              className="image-frame relative order-1 aspect-[4/5] touch-pan-y cursor-zoom-in select-none self-start overflow-hidden rounded-[32px] border border-white/70 shadow-card sm:sticky sm:top-28 sm:aspect-[4/4.6] sm:order-2"
+              onTouchStart={(e) => {
+                setPaused(true)
+                const t = e.touches[0]
+                touch.current = { x: t.clientX, y: t.clientY, dx: 0, horizontal: false }
+              }}
+              onTouchMove={(e) => {
+                const state = touch.current
+                if (!state) return
+                const t = e.touches[0]
+                const dx = t.clientX - state.x
+                const dy = t.clientY - state.y
+                // Chỉ nhận vuốt ngang; vuốt dọc để trang cuộn như bình thường.
+                if (!state.horizontal && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) state.horizontal = true
+                if (!state.horizontal) return
+                state.dx = dx
+                dragX.set(Math.max(-120, Math.min(120, dx)))
+              }}
+              onTouchEnd={() => {
+                setPaused(false)
+                const state = touch.current
+                touch.current = null
+                dragX.set(0)
+                if (state?.horizontal && Math.abs(state.dx) > 48) step(state.dx < 0 ? 1 : -1)
+              }}
+              onTouchCancel={() => {
+                setPaused(false)
+                touch.current = null
+                dragX.set(0)
+              }}
               onMouseMove={(e) => {
                 const r = e.currentTarget.getBoundingClientRect()
                 if (r.width === 0 || r.height === 0) return
@@ -126,19 +167,28 @@ export function Product() {
               }}
               onMouseLeave={() => setLens(null)}
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.img
-                  key={view}
-                  src={views[view].src}
-                  alt={product.name}
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 size-full object-cover"
-                  style={views[view].style}
-                />
-              </AnimatePresence>
+              {/* Lớp ảnh dịch theo ngón tay khi vuốt, rồi trượt sang ảnh kế bên. */}
+              <motion.div style={{ x: dragX }} className="absolute inset-0">
+                <AnimatePresence mode="wait" initial={false} custom={dir}>
+                  <motion.img
+                    key={view}
+                    src={views[view].src}
+                    alt={product.name}
+                    custom={dir}
+                    variants={{
+                      enter: (d: number) => ({ opacity: 0, x: d * 70 }),
+                      center: { opacity: 1, x: 0 },
+                      exit: (d: number) => ({ opacity: 0, x: d * -70 }),
+                    }}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 size-full object-cover"
+                    style={views[view].style}
+                  />
+                </AnimatePresence>
+              </motion.div>
 
               {/* Kính lúp: ô vuông 150 px đi theo con trỏ, phóng to 420% đúng khu vực
                   đang trỏ. Viền trong suốt, thêm ánh sáng và bốn góc kính. */}
@@ -171,10 +221,7 @@ export function Product() {
                       type="button"
                       aria-label={`Xem ${v.label}`}
                       aria-current={view === i}
-                      onClick={() => {
-                        setView(i)
-                        setPaused(false)
-                      }}
+                      onClick={() => goTo(i)}
                       className={cx('h-1.5 rounded-full transition-all duration-300', view === i ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80')}
                     />
                   ))}
