@@ -20,14 +20,14 @@ export function About() {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <Reveal>
-            <p className="text-[26px] font-medium leading-[1.15] tracking-[-0.035em] sm:text-[30px]">Bắt đầu từ 2016, với một kệ hàng và niềm tin vào đồ chơi tử tế.</p>
+            <p className="text-[26px] font-medium leading-[1.15] tracking-[-0.035em] sm:text-[30px]">Bắt đầu từ 2026, tại Quảng Ninh, với một kệ hàng và niềm tin vào đồ chơi tử tế.</p>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-col gap-5 text-[16.5px] leading-relaxed text-muted">
             <p>
-              HaLo Toys mở cửa lần đầu ở Sài Gòn với vài chục bộ lắp ghép và một nguyên tắc đơn giản: chỉ bán những gì mình đã tự lắp và thấy thật sự đáng tiền.
+              HaLo Toys mở cửa lần đầu ở Móng Cái, Quảng Ninh năm 2026 với vài chục bộ lắp ghép và một nguyên tắc đơn giản: chỉ bán những gì mình đã tự lắp và thấy thật sự đáng tiền.
             </p>
             <p>
-              Chín năm sau, chúng tôi vẫn làm đúng như vậy. Mỗi bộ hàng về đều được kiểm tem, đếm chi tiết và thử ráp một lượt. Những bộ thiếu phụ kiện sẽ không lên kệ.
+              Từ những ngày đầu đó, chúng tôi vẫn làm đúng như vậy. Mỗi bộ hàng về đều được kiểm tem, đếm chi tiết và thử ráp một lượt. Những bộ thiếu phụ kiện sẽ không lên kệ.
             </p>
             <p>
               Chúng tôi tin đồ chơi tốt không cần phải ồn ào. Nó chỉ cần đủ chi tiết để trẻ con kiên nhẫn, đủ mở để người lớn sáng tạo, và đủ bền để ở lại qua nhiều thế hệ trong nhà.
@@ -40,7 +40,7 @@ export function About() {
 
         <dl className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { label: 'Từ năm', raw: '2016' },
+            { label: 'Từ năm', raw: '2026' },
             { label: 'Bộ đã kiểm tra', value: 1000, suffix: '+' },
             { label: 'Khách hàng', value: 12, suffix: 'K+' },
             { label: 'Đổi trả', raw: '30 ngày' },

@@ -10,7 +10,7 @@ import { ArrowPill, ButtonLink, Container, CountUp, Marquee, Reveal, SectionTitl
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-const heroWords = ['LẮP GHÉP', 'SÁNG TẠO', 'BỀN BỈ', 'CHÍNH HÃNG', 'CHO MỌI LỨA TUỔI']
+const heroWords = ['LẮP GHÉP', 'SÁNG TẠO', 'BỀN BỈ', 'CHO MỌI LỨA TUỔI']
 
 export function Home() {
   const navigate = useNavigate()
@@ -61,7 +61,7 @@ export function Home() {
               </h1>
 
               <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.42, ease }} className="mt-6 max-w-md text-[15.5px] leading-relaxed text-muted">
-                Đồ chơi lắp ghép chính hãng cho trẻ em và người lớn còn thích xây dựng. Chọn lọc kỹ, giao trong 24 giờ tại nội thành, đổi trả trong 30 ngày.
+                Đồ chơi lắp ghép cho trẻ em và người lớn còn thích xây dựng. Chọn lọc kỹ, giao trong 24 giờ tại nội thành, đổi trả trong 30 ngày.
               </motion.p>
 
               {/* Thanh tìm kiếm kính mờ, giống thanh tìm kiếm trong ảnh mẫu. */}
@@ -129,7 +129,7 @@ export function Home() {
                   className="glass absolute right-4 top-4 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] shadow-soft sm:right-5 sm:top-5"
                 >
                   <BadgeCheck className="size-3.5 text-accent" />
-                  Chính hãng
+                  Kiểm tra từng bộ
                 </motion.span>
 
                 <motion.span
@@ -201,8 +201,8 @@ export function Home() {
         <Container>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: Truck, title: 'Giao nhanh 24h', body: 'Nội thành TP.HCM và Hà Nội' },
-              { icon: BadgeCheck, title: 'Hàng chính hãng', body: 'Kiểm định tem và mã sản phẩm' },
+              { icon: Truck, title: 'Giao hàng toàn quốc', body: 'Nội thành 24h, tỉnh khác 2–4 ngày' },
+              { icon: BadgeCheck, title: 'Kiểm tra từng bộ', body: 'Đếm chi tiết và kiểm tem trước khi gửi' },
               { icon: RefreshCcw, title: 'Đổi trả 30 ngày', body: 'Miễn phí nếu lỗi từ nhà sản xuất' },
               { icon: Headphones, title: 'Tư vấn 9–21h', body: 'Chọn bộ phù hợp độ tuổi' },
             ].map(({ icon: Icon, title, body }, i) => (
@@ -283,9 +283,9 @@ export function Home() {
                 <span className="size-1.5 rounded-full bg-accent" />
                 Về HaLo Toys
               </p>
-              <h2 className="font-display mt-5 text-balance text-[34px] sm:text-[46px]">Một cửa hàng nhỏ, chọn từng bộ thật kỹ</h2>
+              <h2 className="font-display mt-5 text-balance text-[34px] sm:text-[46px]">Một cửa hàng nhỏ ở Quảng Ninh, chọn từng bộ thật kỹ</h2>
               <p className="mt-6 text-pretty text-[15.5px] leading-relaxed text-muted">
-                Chúng tôi chỉ bán những bộ mình đã tự lắp. Mỗi sản phẩm đều được kiểm tra tem, số chi tiết và độ tuổi phù hợp trước khi lên kệ — để bố mẹ yên tâm, còn con thì chỉ việc mở hộp.
+HaLo Toys bắt đầu năm 2026 tại Quảng Ninh từ một cửa hàng nhỏ và một niềm tin: chỉ bán những bộ mình đã tự lắp. Mỗi sản phẩm đều được kiểm tra tem, số chi tiết và độ tuổi phù hợp trước khi lên kệ — để bố mẹ yên tâm, còn con thì chỉ việc mở hộp.
               </p>
               <ButtonLink to="/about" variant="secondary" className="mt-8">
                 Đọc câu chuyện
@@ -298,13 +298,13 @@ export function Home() {
                 <img src={asset('/logo.webp')} alt="Logo HaLo Toys" className="relative mx-auto w-full max-w-[340px]" width={380} height={253} />
                 <div className="relative mt-9 grid grid-cols-3 gap-4 border-t border-fg/10 pt-6 text-center">
                   {[
-                    { value: 2016, label: 'năm thành lập', raw: true },
+                    { value: 2026, label: 'năm thành lập', raw: true },
                     { value: 12, suffix: 'K+', label: 'khách hàng' },
-                    { value: 9, label: 'thương hiệu' },
+                    { value: 4.9, label: 'đánh giá', raw: true, text: '4,9/5' },
                   ].map((s) => (
                     <div key={s.label}>
                       <p className="text-[24px] font-semibold tracking-[-0.04em] sm:text-[28px]">
-                        {s.raw ? s.value : <CountUp to={s.value} suffix={s.suffix ?? ''} />}
+                        {'text' in s ? s.text : s.raw ? s.value : <CountUp to={s.value} suffix={s.suffix ?? ''} />}
                       </p>
                       <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.14em] text-muted">{s.label}</p>
                     </div>

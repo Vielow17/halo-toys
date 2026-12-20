@@ -16,7 +16,7 @@ const links = [
   { to: '/about', label: 'Giới thiệu' },
 ]
 
-const notices = ['Miễn phí giao hàng cho đơn từ 1.500.000₫', 'Đổi trả trong 30 ngày', 'Hàng chính hãng, kiểm tem từng bộ', 'Giao nhanh 24h tại nội thành']
+const notices = ['Miễn phí giao hàng cho đơn từ 1.500.000₫', 'Đổi trả trong 30 ngày', 'Kiểm tem từng bộ trước khi gửi', 'Giao nhanh 24h tại nội thành']
 
 export function Logo({ className }: { className?: string }) {
   return (
