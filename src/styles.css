@@ -3,26 +3,52 @@
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --color-bg: #ffffff;
-  --color-surface: #f7f7f8;
-  --color-surface-2: #efeff1;
-  --color-line: #e9e9ec;
-  --color-line-strong: #d2d2d8;
-  --color-fg: #0b0b0d;
-  --color-muted: #6b6b73;
-  --color-faint: #9b9ba3;
+  --color-canvas: #ebebee;
+  --color-surface: #f5f5f7;
+  --color-surface-2: #ececef;
+  --color-line: #e3e3e8;
+  --color-line-strong: #cfcfd6;
+  --color-fg: #0a0a0c;
+  --color-muted: #6a6a74;
+  --color-faint: #9a9aa4;
   --color-accent: #e0241c;
   --color-accent-soft: #fdecea;
   --color-brand-yellow: #ffce00;
 
   --radius-control: 999px;
-  --radius-card: 28px;
-  --radius-image: 22px;
-  --radius-dialog: 28px;
+  --radius-card: 30px;
+  --radius-image: 24px;
+  --radius-dialog: 30px;
 
-  --shadow-soft: 0 1px 2px rgb(11 11 13 / 0.04), 0 18px 50px -24px rgb(11 11 13 / 0.18);
-  --shadow-drawer: 0 0 0 1px rgb(11 11 13 / 0.06), -24px 0 60px -24px rgb(11 11 13 / 0.28);
+  --shadow-soft: 0 1px 2px rgb(10 10 12 / 0.04), 0 20px 50px -28px rgb(10 10 12 / 0.28);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 24px 60px -36px rgb(10 10 12 / 0.35);
+  --shadow-drawer: 0 0 0 1px rgb(10 10 12 / 0.06), -24px 0 70px -24px rgb(10 10 12 / 0.3);
+
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-9px);
+    }
+  }
 }
 
 @layer base {
@@ -72,18 +98,19 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
 }
 
-/* Tiêu đề lớn: chữ mảnh kiểu tạp chí, giống mẫu tham khảo. */
+/* Tiêu đề lớn: chữ đậm, sít chữ kiểu hiện đại. */
 @utility font-display {
   font-family: var(--font-sans);
-  font-weight: 400;
-  letter-spacing: -0.038em;
-  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 /* Nhãn nhỏ in hoa, giãn chữ, đặt trên tiêu đề. */
@@ -113,8 +140,28 @@
   }
 }
 
-/* Ảnh sản phẩm đặt trên nền xám rất nhạt để khung viền biến mất. */
+/* Khung ảnh sản phẩm: nền bạc chuyển sắc, giống ảnh mẫu Rentra. */
 @utility image-frame {
-  background: #f4f4f6;
+  background: linear-gradient(155deg, #f7f7f9 0%, #e7e7ec 55%, #dcdce2 100%);
   overflow: hidden;
+}
+
+/* Bề mặt kính mờ nổi trên ảnh. */
+@utility glass {
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+}
+
+@utility glass-dark {
+  background: rgb(10 10 12 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+}
+
+@utility marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
