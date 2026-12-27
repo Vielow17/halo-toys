@@ -18,15 +18,22 @@ const jobs: Job[] = [
   { dir: 'CAR/SC - V003', prefix: 'sc-003' },
   { dir: 'CAR/MSC - 001', prefix: 'msc-001' },
   { dir: 'CAR/CA- 001', prefix: 'ca-001' },
+  { dir: 'CAR/CA-002', prefix: 'ca-002' },
+  { dir: 'CAR/CA - 003', prefix: 'ca-003' },
+  { dir: 'CAR/CA-004', prefix: 'ca-004' },
+  { dir: 'CAR/CA-005', prefix: 'ca-005' },
   { dir: 'DECOR/Chistmas/CM-001', prefix: 'cm-001' },
   { dir: 'DECOR/UP!/UP - 001', prefix: 'up-001' },
   { dir: 'DECOR/UP!/UP - 002', prefix: 'up-002' },
   { dir: 'DECOR/FL/FL - H001', prefix: 'fl-001' },
   { dir: 'DECOR/mavel/MT - 001', prefix: 'mv-001' },
   { dir: 'DECOR/Jurassic Park/JT - KL 001', prefix: 'jt-001' },
+  { dir: 'DECOR/Shrek/SK-001', prefix: 'sk-001' },
+  { dir: 'DECOR/eiffel/P-001', prefix: 'p-001' },
   { dir: 'SPORT/MESSI 1/Messi S001', prefix: 'messi-001' },
   { dir: 'SPORT/CR7', prefix: 'cr7-s001' },
   { dir: 'SPORT/mess - V002', prefix: 'messi-s002' },
+  { dir: 'SPORT/XD-001', prefix: 'xd-001' },
 ]
 
 const natural = (a: string, b: string) => a.localeCompare(b, 'vi', { numeric: true })
