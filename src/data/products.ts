@@ -329,7 +329,7 @@ const rawProducts: Product[] = [
   {
     slug: 'sieu-xe-mercedes-g-class',
     name: 'Mercedes G-Class cam',
-    price: 1200000,
+    price: 600000,
     category: 'car',
     image: '/images/ca-005-main.jpg',
     images: ['/images/ca-005-main.jpg', '/images/ca-005-1.jpg', '/images/ca-005-2.jpg', '/images/ca-005-3.jpg', '/images/ca-005-4.jpg', '/images/ca-005-5.jpg'],
