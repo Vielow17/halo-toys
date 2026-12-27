@@ -16,7 +16,6 @@ const jobs: Job[] = [
   { dir: 'CAR/SC - V001', prefix: 'sc-001' },
   { dir: 'CAR/SC - V002', prefix: 'sc-002' },
   { dir: 'CAR/SC - V003', prefix: 'sc-003' },
-  { dir: 'CAR/MSC - 001', prefix: 'msc-001' },
   { dir: 'CAR/CA- 001', prefix: 'ca-001' },
   { dir: 'CAR/CA-002', prefix: 'ca-002' },
   { dir: 'CAR/CA - 003', prefix: 'ca-003' },

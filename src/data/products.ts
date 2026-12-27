@@ -129,19 +129,6 @@ const rawProducts: Product[] = [
     details: ['Mã CA-001', 'Màu xanh British Racing Green', 'Mui trần, cửa và nắp ca-pô mở được', 'Bánh nan hoa chi tiết'],
     materials: 'Nhựa ABS. Lau bụi bằng khăn mềm, tránh dung môi.' },
   {
-    slug: 'xe-dua-mini-msc-001',
-    name: 'Xe đua mini MSC-001',
-    price: 250000,
-    category: 'car',
-    image: '/images/msc-001-1.jpg',
-    images: ['/images/msc-001-1.jpg', '/images/msc-001-2.jpg', '/images/msc-001-3.jpg'],
-    short: '317 chi tiết · dài 18,4 cm',
-    description:
-      'Bộ xe đua cỡ nhỏ trong hộp, số chi tiết ít nên lắp nhanh trong khoảng một giờ. Món quà nhỏ, dễ thương cho bé mới làm quen với đồ chơi lắp ghép.',
-    details: ['Mã MSC-001 · 317 chi tiết', 'Xe dài 18,4 cm · rộng 9,2 cm · cao 5,1 cm', 'Hộp 19 × 7,5 × 10 cm', 'Bánh xe quay'],
-    materials: 'Nhựa ABS. Tem dán có thể tháo mà không để lại keo.',
-  },
-  {
     slug: 'sieu-xe-f1-xanh',
     name: 'Siêu xe F1 Red Bull V002',
     price: 650000,
