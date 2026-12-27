@@ -358,8 +358,8 @@ const rawProducts: Product[] = [
   },
   {
     slug: 'thap-eiffel-den-led',
-    name: 'Tháp Eiffel đèn LED',
-    price: 3200000,
+    name: 'Tháp Eiffel',
+    price: 1500000,
     category: 'decor',
     image: '/images/p-001-main.jpg',
     images: ['/images/p-001-main.jpg', '/images/p-001-1.jpg', '/images/p-001-2.jpg', '/images/p-001-3.jpg'],
